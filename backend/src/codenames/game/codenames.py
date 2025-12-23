@@ -1,0 +1,319 @@
+"""Codenames game implementation."""
+
+import random
+from dataclasses import dataclass, field
+from enum import Enum, auto
+from typing import Self
+
+from .words import DEFAULT_WORDS, get_word_list
+
+
+class Team(Enum):
+    RED = auto()
+    BLUE = auto()
+
+
+class CardType(Enum):
+    RED = auto()
+    BLUE = auto()
+    NEUTRAL = auto()
+    ASSASSIN = auto()
+
+
+class Phase(Enum):
+    SPYMASTER = auto()  # Spymaster giving clue
+    GUESSER = auto()  # Guesser making guesses
+
+
+@dataclass
+class CodenamesRole:
+    """A player's role in the game."""
+
+    team: Team
+    is_spymaster: bool
+
+    def __str__(self) -> str:
+        role = "SPY" if self.is_spymaster else "GUESS"
+        return f"{self.team.name}_{role}"
+
+    @classmethod
+    def red_spymaster(cls) -> Self:
+        return cls(Team.RED, is_spymaster=True)
+
+    @classmethod
+    def red_guesser(cls) -> Self:
+        return cls(Team.RED, is_spymaster=False)
+
+    @classmethod
+    def blue_spymaster(cls) -> Self:
+        return cls(Team.BLUE, is_spymaster=True)
+
+    @classmethod
+    def blue_guesser(cls) -> Self:
+        return cls(Team.BLUE, is_spymaster=False)
+
+
+@dataclass
+class SpymasterAction:
+    """A clue from a spymaster."""
+
+    clue: str
+    count: int
+
+    def __str__(self) -> str:
+        return f"{self.clue}, {self.count}"
+
+
+@dataclass
+class GuesserAction:
+    """A guess from a guesser."""
+
+    guess: str  # Word on the board, or "PASS"
+
+    def __str__(self) -> str:
+        return self.guess
+
+
+@dataclass
+class CodenamesState:
+    """The complete state of a Codenames game."""
+
+    words: list[str]
+    assignments: dict[str, CardType]  # word -> card type (the key)
+    revealed: dict[str, CardType]  # word -> revealed type
+    current_team: Team
+    phase: Phase
+    current_clue: SpymasterAction | None = None
+    guesses_remaining: int = 0
+    starting_team: Team = field(default=Team.RED)
+
+    def remaining_for_team(self, team: Team) -> int:
+        """Count unrevealed cards for a team."""
+        target = CardType.RED if team == Team.RED else CardType.BLUE
+        return sum(
+            1
+            for word, card_type in self.assignments.items()
+            if card_type == target and word not in self.revealed
+        )
+
+
+class CodenamesGame:
+    """Codenames game rules engine."""
+
+    def __init__(self, word_list: list[str] | None = None, theme: str = "default"):
+        self.word_list = word_list or get_word_list(theme)
+
+    def initial_state(self) -> CodenamesState:
+        """Generate a new game board."""
+        words = random.sample(self.word_list, 25)
+
+        # Standard distribution: 9-8-7-1 (starting team gets 9)
+        starting_team = random.choice([Team.RED, Team.BLUE])
+        other_team = Team.BLUE if starting_team == Team.RED else Team.RED
+
+        card_types = (
+            [CardType.RED if starting_team == Team.RED else CardType.BLUE] * 9
+            + [CardType.BLUE if starting_team == Team.RED else CardType.RED] * 8
+            + [CardType.NEUTRAL] * 7
+            + [CardType.ASSASSIN]
+        )
+        random.shuffle(card_types)
+
+        return CodenamesState(
+            words=words,
+            assignments=dict(zip(words, card_types)),
+            revealed={},
+            current_team=starting_team,
+            phase=Phase.SPYMASTER,
+            starting_team=starting_team,
+        )
+
+    def valid_actions(
+        self, state: CodenamesState, role: CodenamesRole
+    ) -> list[SpymasterAction | GuesserAction]:
+        """Return valid actions for the role."""
+        # Wrong team
+        if role.team != state.current_team:
+            return []
+
+        if state.phase == Phase.SPYMASTER:
+            if not role.is_spymaster:
+                return []
+            # Spymaster can give any clue - validation happens at parse time
+            # Return empty list to indicate "any valid clue is acceptable"
+            return []  # Special case: open-ended
+
+        else:  # GUESSER phase
+            if role.is_spymaster:
+                return []
+            # Can guess any unrevealed word, or pass
+            unrevealed = [w for w in state.words if w not in state.revealed]
+            return [GuesserAction(guess=w) for w in unrevealed] + [
+                GuesserAction(guess="PASS")
+            ]
+
+    def apply_action(
+        self, state: CodenamesState, action: SpymasterAction | GuesserAction
+    ) -> CodenamesState:
+        """Apply an action and return new state."""
+        if isinstance(action, SpymasterAction):
+            return self._apply_clue(state, action)
+        else:
+            return self._apply_guess(state, action)
+
+    def _apply_clue(
+        self, state: CodenamesState, action: SpymasterAction
+    ) -> CodenamesState:
+        """Apply a spymaster clue."""
+        return CodenamesState(
+            words=state.words,
+            assignments=state.assignments,
+            revealed=state.revealed.copy(),
+            current_team=state.current_team,
+            phase=Phase.GUESSER,
+            current_clue=action,
+            guesses_remaining=action.count + 1,  # Can guess count + 1
+            starting_team=state.starting_team,
+        )
+
+    def _apply_guess(
+        self, state: CodenamesState, action: GuesserAction
+    ) -> CodenamesState:
+        """Apply a guesser's guess."""
+        new_revealed = state.revealed.copy()
+        new_guesses = state.guesses_remaining - 1
+
+        if action.guess == "PASS":
+            # End turn
+            return self._switch_turn(state)
+
+        # Reveal the card
+        word = action.guess.upper()
+        card_type = state.assignments.get(word)
+
+        if card_type is None:
+            # Invalid guess - shouldn't happen if validated
+            return state
+
+        new_revealed[word] = card_type
+
+        # Check what was revealed
+        team_card = CardType.RED if state.current_team == Team.RED else CardType.BLUE
+
+        if card_type == CardType.ASSASSIN:
+            # Game over - other team wins (handled in is_terminal/winner)
+            return CodenamesState(
+                words=state.words,
+                assignments=state.assignments,
+                revealed=new_revealed,
+                current_team=state.current_team,
+                phase=state.phase,
+                current_clue=state.current_clue,
+                guesses_remaining=0,
+                starting_team=state.starting_team,
+            )
+
+        if card_type != team_card:
+            # Wrong card - turn ends
+            return self._switch_turn(
+                CodenamesState(
+                    words=state.words,
+                    assignments=state.assignments,
+                    revealed=new_revealed,
+                    current_team=state.current_team,
+                    phase=state.phase,
+                    current_clue=state.current_clue,
+                    guesses_remaining=0,
+                    starting_team=state.starting_team,
+                )
+            )
+
+        # Correct guess
+        if new_guesses <= 0:
+            # Out of guesses
+            return self._switch_turn(
+                CodenamesState(
+                    words=state.words,
+                    assignments=state.assignments,
+                    revealed=new_revealed,
+                    current_team=state.current_team,
+                    phase=state.phase,
+                    current_clue=state.current_clue,
+                    guesses_remaining=0,
+                    starting_team=state.starting_team,
+                )
+            )
+
+        # Can continue guessing
+        return CodenamesState(
+            words=state.words,
+            assignments=state.assignments,
+            revealed=new_revealed,
+            current_team=state.current_team,
+            phase=Phase.GUESSER,
+            current_clue=state.current_clue,
+            guesses_remaining=new_guesses,
+            starting_team=state.starting_team,
+        )
+
+    def _switch_turn(self, state: CodenamesState) -> CodenamesState:
+        """Switch to the other team's turn."""
+        next_team = Team.BLUE if state.current_team == Team.RED else Team.RED
+        return CodenamesState(
+            words=state.words,
+            assignments=state.assignments,
+            revealed=state.revealed,
+            current_team=next_team,
+            phase=Phase.SPYMASTER,
+            current_clue=None,
+            guesses_remaining=0,
+            starting_team=state.starting_team,
+        )
+
+    def is_terminal(self, state: CodenamesState) -> bool:
+        """Check if game has ended."""
+        # Assassin revealed
+        if CardType.ASSASSIN in state.revealed.values():
+            return True
+
+        # All cards of one team revealed
+        red_remaining = state.remaining_for_team(Team.RED)
+        blue_remaining = state.remaining_for_team(Team.BLUE)
+
+        return red_remaining == 0 or blue_remaining == 0
+
+    def winner(self, state: CodenamesState) -> Team | None:
+        """Return winner if game is terminal."""
+        if not self.is_terminal(state):
+            return None
+
+        # Assassin = other team wins
+        if CardType.ASSASSIN in state.revealed.values():
+            return Team.BLUE if state.current_team == Team.RED else Team.RED
+
+        # Check who got all their cards
+        if state.remaining_for_team(Team.RED) == 0:
+            return Team.RED
+        if state.remaining_for_team(Team.BLUE) == 0:
+            return Team.BLUE
+
+        return None
+
+    def visible_state(self, state: CodenamesState, role: CodenamesRole) -> dict:
+        """Return state visible to a role."""
+        base = {
+            "words": state.words,
+            "revealed": {w: t.name for w, t in state.revealed.items()},
+            "current_team": state.current_team.name,
+            "phase": state.phase.name,
+            "current_clue": str(state.current_clue) if state.current_clue else None,
+            "guesses_remaining": state.guesses_remaining,
+            "red_remaining": state.remaining_for_team(Team.RED),
+            "blue_remaining": state.remaining_for_team(Team.BLUE),
+        }
+
+        if role.is_spymaster:
+            # Spymaster sees the key
+            base["key"] = {w: t.name for w, t in state.assignments.items()}
+
+        return base
