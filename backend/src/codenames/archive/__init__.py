@@ -70,6 +70,7 @@ class Archive:
             "agents": record.agents,
             "winner": record.result.get("winner"),
             "turns": len(record.transcript),
+            "interrupted": record.result.get("interrupted", False),
         }
         with open(self.index_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(index_entry, ensure_ascii=False) + "\n")
@@ -142,6 +143,8 @@ def record_from_match_result(result: Any, game_type: str = "codenames") -> GameR
     result_dict = {
         "winner": result.winner.name if result.winner else None,
         "final_revealed": {w: t.name for w, t in final_state.revealed.items()},
+        "interrupted": getattr(result, "interrupted", False),
+        "error": getattr(result, "error", None),
     }
 
     return GameRecord(

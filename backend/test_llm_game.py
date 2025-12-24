@@ -79,10 +79,17 @@ async def main():
     print("=== Game Start ===\n", flush=True)
     result = await match.run()
 
-    print(f"\n=== Game Over ===")
-    print(f"Winner: {result.winner.name if result.winner else 'None'}")
+    # Always archive, even if interrupted
+    status = "INTERRUPTED" if result.interrupted else "Game Over"
+    winner = result.winner.name if result.winner else ("Draw" if not result.interrupted else "N/A")
+
+    print(f"\n=== {status} ===")
+    print(f"Winner: {winner}")
     print(f"Turns: {len(result.transcript)}")
     print(f"Duration: {result.ended_at - result.started_at}")
+
+    if result.error:
+        print(f"Error: {result.error}")
 
     # Archive the game
     print("\n=== Archiving Game ===")

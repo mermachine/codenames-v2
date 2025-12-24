@@ -1,0 +1,373 @@
+{
+  "match_id": "6cd59cd0-f7ff-4d1b-8ad6-e7a8b38b73e7",
+  "timestamp": "2025-12-22T18:26:45.271087",
+  "game_type": "codenames",
+  "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+  },
+  "initial_state": {
+    "words": [
+      "SONNET",
+      "SILVER",
+      "PATTERN",
+      "GALAXY",
+      "RIVER",
+      "COSMOS",
+      "ARROW",
+      "MERMAID",
+      "OCTOPUS",
+      "PASSAGE",
+      "WAVE",
+      "GATEWAY",
+      "STAR",
+      "SUN",
+      "STONE",
+      "HEART",
+      "MOUNTAIN",
+      "SHADOW",
+      "SECRET",
+      "DREAM",
+      "MOON",
+      "THRONE",
+      "MIND",
+      "PAGE",
+      "BOOK"
+    ],
+    "assignments": {
+      "SONNET": "RED",
+      "SILVER": "BLUE",
+      "PATTERN": "BLUE",
+      "GALAXY": "ASSASSIN",
+      "RIVER": "BLUE",
+      "COSMOS": "NEUTRAL",
+      "ARROW": "BLUE",
+      "MERMAID": "NEUTRAL",
+      "OCTOPUS": "NEUTRAL",
+      "PASSAGE": "RED",
+      "WAVE": "RED",
+      "GATEWAY": "BLUE",
+      "STAR": "RED",
+      "SUN": "RED",
+      "STONE": "BLUE",
+      "HEART": "NEUTRAL",
+      "MOUNTAIN": "RED",
+      "SHADOW": "RED",
+      "SECRET": "BLUE",
+      "DREAM": "NEUTRAL",
+      "MOON": "NEUTRAL",
+      "THRONE": "BLUE",
+      "MIND": "RED",
+      "PAGE": "NEUTRAL",
+      "BOOK": "RED"
+    },
+    "starting_team": "RED"
+  },
+  "transcript": [
+    {
+      "role": "RED_SPY",
+      "content": "MAYBE, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "THING, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "MIND",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PROBABLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "MERMAID",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "THING, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "DREAM",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PROBABLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "POSSIBLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "MOON",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "COSMOS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "MOUNTAIN",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "MAYBE, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "STONE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "GUESS, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SECRET",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PAGE",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "ANYTHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "ANYTHING, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "POSSIBLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "STAR",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "MAYBE, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "RANDOM, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "THRONE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "MAYBE, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SONNET",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PERHAPS, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "ARROW",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PATTERN",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "RANDOM, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "POSSIBLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "GUESS, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "BOOK",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PERHAPS, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "POSSIBLY, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PERHAPS, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "GALAXY",
+      "thinking": null
+    }
+  ],
+  "result": {
+    "winner": "RED",
+    "final_revealed": {
+      "MIND": "RED",
+      "MERMAID": "NEUTRAL",
+      "DREAM": "NEUTRAL",
+      "MOON": "NEUTRAL",
+      "COSMOS": "NEUTRAL",
+      "MOUNTAIN": "RED",
+      "STONE": "BLUE",
+      "SECRET": "BLUE",
+      "PAGE": "NEUTRAL",
+      "STAR": "RED",
+      "THRONE": "BLUE",
+      "SONNET": "RED",
+      "ARROW": "BLUE",
+      "PATTERN": "BLUE",
+      "BOOK": "RED",
+      "GALAXY": "ASSASSIN"
+    }
+  },
+  "leaks_detected": null,
+  "interesting_moments": null
+}

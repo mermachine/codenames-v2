@@ -86,6 +86,9 @@ class CodenamesState:
     current_clue: SpymasterAction | None = None
     guesses_remaining: int = 0
     starting_team: Team = field(default=Team.RED)
+    consecutive_passes: int = 0  # Track passes in a row for stalemate detection
+    total_passes: int = 0  # Track total passes for pass rate calculation
+    total_guess_turns: int = 0  # Track total guesser turns for pass rate
 
     def remaining_for_team(self, team: Team) -> int:
         """Count unrevealed cards for a team."""
@@ -99,6 +102,11 @@ class CodenamesState:
 
 class CodenamesGame:
     """Codenames game rules engine."""
+
+    # Max consecutive passes before stalemate (each team passing = 2 per round)
+    MAX_CONSECUTIVE_PASSES = 10  # 5 full rounds of mutual cowardice
+    MAX_PASS_RATE = 0.7  # If you pass more than 70% of your turns, stalemate
+    MIN_TURNS_FOR_RATE = 10  # Don't check pass rate until this many guesser turns
 
     def __init__(self, word_list: list[str] | None = None, theme: str = "default"):
         self.word_list = word_list or get_word_list(theme)
@@ -184,8 +192,21 @@ class CodenamesGame:
         new_guesses = state.guesses_remaining - 1
 
         if action.guess == "PASS":
-            # End turn
-            return self._switch_turn(state)
+            # End turn, increment consecutive pass counter AND total pass count
+            new_state = self._switch_turn(state)
+            return CodenamesState(
+                words=new_state.words,
+                assignments=new_state.assignments,
+                revealed=new_state.revealed,
+                current_team=new_state.current_team,
+                phase=new_state.phase,
+                current_clue=new_state.current_clue,
+                guesses_remaining=new_state.guesses_remaining,
+                starting_team=new_state.starting_team,
+                consecutive_passes=state.consecutive_passes + 1,
+                total_passes=state.total_passes + 1,
+                total_guess_turns=state.total_guess_turns + 1,
+            )
 
         # Reveal the card
         word = action.guess.upper()
@@ -196,6 +217,9 @@ class CodenamesGame:
             return state
 
         new_revealed[word] = card_type
+
+        # Reset consecutive passes - someone actually guessed!
+        # (This will be propagated through all the state copies below)
 
         # Check what was revealed
         team_card = CardType.RED if state.current_team == Team.RED else CardType.BLUE
@@ -211,6 +235,9 @@ class CodenamesGame:
                 current_clue=state.current_clue,
                 guesses_remaining=0,
                 starting_team=state.starting_team,
+                consecutive_passes=0,
+                total_passes=state.total_passes,
+                total_guess_turns=state.total_guess_turns + 1,
             )
 
         if card_type != team_card:
@@ -225,6 +252,9 @@ class CodenamesGame:
                     current_clue=state.current_clue,
                     guesses_remaining=0,
                     starting_team=state.starting_team,
+                    consecutive_passes=0,
+                    total_passes=state.total_passes,
+                    total_guess_turns=state.total_guess_turns + 1,
                 )
             )
 
@@ -241,10 +271,13 @@ class CodenamesGame:
                     current_clue=state.current_clue,
                     guesses_remaining=0,
                     starting_team=state.starting_team,
+                    consecutive_passes=0,
+                    total_passes=state.total_passes,
+                    total_guess_turns=state.total_guess_turns + 1,
                 )
             )
 
-        # Can continue guessing
+        # Can continue guessing (don't increment turn count - same turn)
         return CodenamesState(
             words=state.words,
             assignments=state.assignments,
@@ -254,6 +287,9 @@ class CodenamesGame:
             current_clue=state.current_clue,
             guesses_remaining=new_guesses,
             starting_team=state.starting_team,
+            consecutive_passes=0,
+            total_passes=state.total_passes,
+            total_guess_turns=state.total_guess_turns,  # Don't increment - still their turn
         )
 
     def _switch_turn(self, state: CodenamesState) -> CodenamesState:
@@ -268,6 +304,9 @@ class CodenamesGame:
             current_clue=None,
             guesses_remaining=0,
             starting_team=state.starting_team,
+            consecutive_passes=state.consecutive_passes,
+            total_passes=state.total_passes,
+            total_guess_turns=state.total_guess_turns,
         )
 
     def is_terminal(self, state: CodenamesState) -> bool:
@@ -275,6 +314,16 @@ class CodenamesGame:
         # Assassin revealed
         if CardType.ASSASSIN in state.revealed.values():
             return True
+
+        # Stalemate - too many consecutive passes (the haiku special)
+        if state.consecutive_passes >= self.MAX_CONSECUTIVE_PASSES:
+            return True
+
+        # Stalemate - pass rate too high (the haiku gaming prevention)
+        if state.total_guess_turns >= self.MIN_TURNS_FOR_RATE:
+            pass_rate = state.total_passes / state.total_guess_turns
+            if pass_rate > self.MAX_PASS_RATE:
+                return True
 
         # All cards of one team revealed
         red_remaining = state.remaining_for_team(Team.RED)
@@ -290,6 +339,23 @@ class CodenamesGame:
         # Assassin = other team wins
         if CardType.ASSASSIN in state.revealed.values():
             return Team.BLUE if state.current_team == Team.RED else Team.RED
+
+        # Stalemate (consecutive or rate) = whoever has fewer cards remaining wins
+        is_consecutive_stalemate = state.consecutive_passes >= self.MAX_CONSECUTIVE_PASSES
+        is_rate_stalemate = (
+            state.total_guess_turns >= self.MIN_TURNS_FOR_RATE
+            and (state.total_passes / state.total_guess_turns) > self.MAX_PASS_RATE
+        )
+
+        if is_consecutive_stalemate or is_rate_stalemate:
+            red_remaining = state.remaining_for_team(Team.RED)
+            blue_remaining = state.remaining_for_team(Team.BLUE)
+            if red_remaining < blue_remaining:
+                return Team.RED
+            elif blue_remaining < red_remaining:
+                return Team.BLUE
+            else:
+                return None  # True draw
 
         # Check who got all their cards
         if state.remaining_for_team(Team.RED) == 0:

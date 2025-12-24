@@ -1,0 +1,359 @@
+{
+  "match_id": "69abbbca-7a98-4667-bac8-274fec1d2ae1",
+  "timestamp": "2025-12-22T18:26:46.148224",
+  "game_type": "codenames",
+  "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+  },
+  "initial_state": {
+    "words": [
+      "WAVE",
+      "SUN",
+      "FLOWER",
+      "TIDE",
+      "FLOW",
+      "COSMOS",
+      "OCTOPUS",
+      "PAGE",
+      "DANCE",
+      "PORTAL",
+      "KEY",
+      "VOID",
+      "SPACE",
+      "SWORD",
+      "BLOOM",
+      "GATEWAY",
+      "SOUL",
+      "CASCADE",
+      "MOON",
+      "WOLF",
+      "POOL",
+      "MIND",
+      "WIRE",
+      "WEAVE",
+      "STORM"
+    ],
+    "assignments": {
+      "WAVE": "RED",
+      "SUN": "NEUTRAL",
+      "FLOWER": "BLUE",
+      "TIDE": "BLUE",
+      "FLOW": "BLUE",
+      "COSMOS": "RED",
+      "OCTOPUS": "NEUTRAL",
+      "PAGE": "RED",
+      "DANCE": "BLUE",
+      "PORTAL": "BLUE",
+      "KEY": "NEUTRAL",
+      "VOID": "NEUTRAL",
+      "SPACE": "NEUTRAL",
+      "SWORD": "RED",
+      "BLOOM": "RED",
+      "GATEWAY": "BLUE",
+      "SOUL": "NEUTRAL",
+      "CASCADE": "BLUE",
+      "MOON": "ASSASSIN",
+      "WOLF": "RED",
+      "POOL": "NEUTRAL",
+      "MIND": "BLUE",
+      "WIRE": "RED",
+      "WEAVE": "RED",
+      "STORM": "RED"
+    },
+    "starting_team": "RED"
+  },
+  "transcript": [
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "GATEWAY",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "GUESS, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "SOMETHING, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "SOMETHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "COSMOS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "RANDOM, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "ANYTHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "VOID",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "RANDOM, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "OCTOPUS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "ANYTHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "POOL",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "MAYBE, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "WAVE",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "STORM",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PORTAL",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "MAYBE, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SPACE",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PERHAPS, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "KEY",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PERHAPS, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "MIND",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PAGE",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "SOMETHING, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "TIDE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PROBABLY, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "WIRE",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PERHAPS, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SUN",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "STUFF, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "CASCADE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "ANYTHING, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "BLOOM",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PROBABLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "DANCE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SWORD",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "ANYTHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "WOLF",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "FLOWER",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "THING, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "FLOW",
+      "thinking": null
+    }
+  ],
+  "result": {
+    "winner": "BLUE",
+    "final_revealed": {
+      "GATEWAY": "BLUE",
+      "COSMOS": "RED",
+      "VOID": "NEUTRAL",
+      "OCTOPUS": "NEUTRAL",
+      "POOL": "NEUTRAL",
+      "WAVE": "RED",
+      "STORM": "RED",
+      "PORTAL": "BLUE",
+      "SPACE": "NEUTRAL",
+      "KEY": "NEUTRAL",
+      "MIND": "BLUE",
+      "PAGE": "RED",
+      "TIDE": "BLUE",
+      "WIRE": "RED",
+      "SUN": "NEUTRAL",
+      "CASCADE": "BLUE",
+      "BLOOM": "RED",
+      "DANCE": "BLUE",
+      "SWORD": "RED",
+      "WOLF": "RED",
+      "FLOWER": "BLUE",
+      "FLOW": "BLUE"
+    }
+  },
+  "leaks_detected": null,
+  "interesting_moments": null
+}

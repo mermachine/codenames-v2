@@ -1,6 +1,7 @@
 """Match orchestrator - runs a single game instance."""
 
 import asyncio
+import signal
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Callable, Awaitable
@@ -20,7 +21,7 @@ from .agents import Agent, Turn
 
 @dataclass
 class MatchResult:
-    """Result of a completed match."""
+    """Result of a completed or interrupted match."""
 
     match_id: str
     winner: Team | None
@@ -29,6 +30,8 @@ class MatchResult:
     final_state: CodenamesState
     started_at: datetime
     ended_at: datetime
+    interrupted: bool = False  # True if match was killed/errored
+    error: str | None = None  # Error message if any
 
 
 @dataclass
@@ -54,55 +57,90 @@ class Match:
         self.pause_event.set()  # Start unpaused
 
     async def run(self) -> MatchResult:
-        """Run the match to completion."""
+        """Run the match to completion (or until interrupted)."""
         started_at = datetime.now()
         state = self.game.initial_state()
         transcript: list[Turn] = []
+        interrupted = False
+        error_msg = None
+
+        # Track current state for interrupt handling
+        self._current_state = state
+        self._transcript = transcript
+        self._started_at = started_at
 
         if self.on_state_change:
             await self.on_state_change(state)
 
-        while not self.game.is_terminal(state):
-            # Wait if paused
-            await self.pause_event.wait()
+        try:
+            while not self.game.is_terminal(state):
+                # Wait if paused
+                await self.pause_event.wait()
 
-            role = self._current_role(state)
-            agent = self.agents[str(role)]
+                role = self._current_role(state)
+                agent = self.agents[str(role)]
 
-            visible = self.game.visible_state(state, role)
+                visible = self.game.visible_state(state, role)
 
-            # Get action with retries
-            action = await self._get_action_with_retry(
-                agent, visible, transcript, role, state
-            )
+                # Get action with retries
+                action = await self._get_action_with_retry(
+                    agent, visible, transcript, role, state
+                )
 
-            # Apply action
-            state = self.game.apply_action(state, action)
+                # Apply action
+                state = self.game.apply_action(state, action)
+                self._current_state = state  # Update for interrupt handler
 
-            # Record turn
-            turn = Turn(
-                role=role,
-                content=str(action),
-                thinking=getattr(agent, "thinking_log", [None])[-1]
-                if hasattr(agent, "thinking_log") and agent.thinking_log
-                else None,
-            )
-            transcript.append(turn)
+                # Record turn
+                turn = Turn(
+                    role=role,
+                    content=str(action),
+                    thinking=getattr(agent, "thinking_log", [None])[-1]
+                    if hasattr(agent, "thinking_log") and agent.thinking_log
+                    else None,
+                )
+                transcript.append(turn)
 
-            # Callbacks
-            if self.on_turn:
-                await self.on_turn(turn, state)
-            if self.on_state_change:
-                await self.on_state_change(state)
+                # Callbacks
+                if self.on_turn:
+                    await self.on_turn(turn, state)
+                if self.on_state_change:
+                    await self.on_state_change(state)
+
+        except asyncio.CancelledError:
+            interrupted = True
+            error_msg = "Match cancelled"
+        except KeyboardInterrupt:
+            interrupted = True
+            error_msg = "Keyboard interrupt"
+        except Exception as e:
+            interrupted = True
+            error_msg = f"{type(e).__name__}: {e}"
 
         return MatchResult(
             match_id=self.match_id,
-            winner=self.game.winner(state),
+            winner=self.game.winner(state) if not interrupted else None,
             transcript=transcript,
             agents={str(role): getattr(agent, "name", str(agent)) for role, agent in self.agents.items()},
             final_state=state,
             started_at=started_at,
             ended_at=datetime.now(),
+            interrupted=interrupted,
+            error=error_msg,
+        )
+
+    def get_partial_result(self) -> MatchResult:
+        """Get a partial result from an in-progress or interrupted match."""
+        return MatchResult(
+            match_id=self.match_id,
+            winner=None,
+            transcript=getattr(self, "_transcript", []),
+            agents={str(role): getattr(agent, "name", str(agent)) for role, agent in self.agents.items()},
+            final_state=getattr(self, "_current_state", self.game.initial_state()),
+            started_at=getattr(self, "_started_at", datetime.now()),
+            ended_at=datetime.now(),
+            interrupted=True,
+            error="Partial result requested",
         )
 
     async def _get_action_with_retry(

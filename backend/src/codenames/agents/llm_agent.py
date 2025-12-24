@@ -119,6 +119,10 @@ Guesses remaining: {visible_state['guesses_remaining']}
 
 As GUESSER, guess a word from the board that matches the clue, or say PASS to end your turn.
 Just respond with the single word you're guessing (or PASS).
+
+WARNING: The game ends in stalemate if teams pass too often. Both consecutive passes (10 in a row)
+AND overall pass rate (>70% after 10 turns) trigger stalemate. The team with fewer cards remaining wins.
+You cannot game this by making occasional random guesses - you must actually play! Make real guesses!
 """
             else:
                 prompt += "\nWaiting for your spymaster's clue..."
