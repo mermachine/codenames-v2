@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames v2 - Live Game</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Live Game</h1>
+            <div class="game-info">
+                <span id="matchId" class="match-id"></span>
+                <span id="connectionStatus" class="status disconnected">Disconnected</span>
+            </div>
+        </header>
+
+        <section class="game-section">
+            <div class="scoreboard">
+                <div class="score red">
+                    <h3>Red Team</h3>
+                    <div class="count" id="redCount">9</div>
+                    <div class="label">remaining</div>
+                </div>
+                <div class="score blue">
+                    <h3>Blue Team</h3>
+                    <div class="count" id="blueCount">8</div>
+                    <div class="label">remaining</div>
+                </div>
+            </div>
+
+            <div id="board" class="board">
+                <!-- Cards will be inserted here -->
+            </div>
+
+            <div id="gameEndOverlay" class="game-end-overlay hidden">
+                <div class="game-end-content">
+                    <h2 id="gameEndTitle">Game Over</h2>
+                    <p id="gameEndMessage"></p>
+                    <a href="/" class="btn-primary">Back to Archive</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="transcript-section">
+            <h2>
+                Transcript
+                <button id="toggleTranscript" class="btn-small">Hide</button>
+            </h2>
+            <div id="transcript" class="transcript">
+                <p class="empty-state">Waiting for game to start...</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Get match ID from URL
+        const matchId = window.location.pathname.split('/').pop();
+    </script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

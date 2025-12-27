@@ -17,6 +17,9 @@ class LLMAgent:
     api_base: str = "https://api.anthropic.com"  # or openai, etc.
     temperature: float = 0.7
 
+    # Persistent client
+    client: httpx.AsyncClient | None = None
+
     # For tracking
     name: str | None = None
     thinking_log: list[str] | None = None
@@ -25,15 +28,23 @@ class LLMAgent:
         self.thinking_log = []
         if self.name is None:
             self.name = self.model
+        if self.client is None:
+            self.client = httpx.AsyncClient(timeout=60.0)
+
+    async def close(self):
+        """Close the HTTP client."""
+        if self.client:
+            await self.client.aclose()
 
     async def get_action(
         self,
         visible_state: dict,
         transcript: list[Turn],
         role: CodenamesRole,
+        last_error: str | None = None,
     ) -> SpymasterAction | GuesserAction:
         """Get action from the LLM."""
-        prompt = self._build_prompt(visible_state, transcript, role)
+        prompt = self._build_prompt(visible_state, transcript, role, last_error)
 
         response = await self._call_api(prompt)
 
@@ -49,6 +60,7 @@ class LLMAgent:
         visible_state: dict,
         transcript: list[Turn],
         role: CodenamesRole,
+        last_error: str | None = None,
     ) -> dict:
         """Build the prompt for the LLM."""
         system = self._build_system_prompt(visible_state, role)
@@ -61,6 +73,10 @@ class LLMAgent:
         transcript_text = "\n".join(transcript_lines)
 
         # Add trailing turn marker for completion
+        if last_error:
+            # Inject error feedback
+            transcript_text += f"\n[ADMIN]: Your previous action was invalid: {last_error}\nPlease try again."
+
         user = f"{transcript_text}\n[{role}]: " if transcript_text else f"[{role}]: "
 
         return {"system": system, "user": user}
@@ -146,49 +162,53 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
 
     async def _call_anthropic(self, prompt: dict) -> str:
         """Call Anthropic API."""
-        async with httpx.AsyncClient() as client:
-            response = await client.post(
-                f"{self.api_base}/v1/messages",
-                headers={
-                    "x-api-key": self.api_key,
-                    "anthropic-version": "2023-06-01",
-                    "content-type": "application/json",
-                },
-                json={
-                    "model": self.model,
-                    "max_tokens": 1024,
-                    "temperature": self.temperature,
-                    "system": prompt["system"],
-                    "messages": [{"role": "user", "content": prompt["user"]}],
-                },
-                timeout=60.0,
-            )
-            response.raise_for_status()
-            data = response.json()
-            return data["content"][0]["text"]
+        if self.client is None:
+            self.client = httpx.AsyncClient(timeout=60.0)
+
+        response = await self.client.post(
+            f"{self.api_base}/v1/messages",
+            headers={
+                "x-api-key": self.api_key,
+                "anthropic-version": "2023-06-01",
+                "content-type": "application/json",
+            },
+            json={
+                "model": self.model,
+                "max_tokens": 1024,
+                "temperature": self.temperature,
+                "system": prompt["system"],
+                "messages": [{"role": "user", "content": prompt["user"]}],
+            },
+            timeout=60.0,
+        )
+        response.raise_for_status()
+        data = response.json()
+        return data["content"][0]["text"]
 
     async def _call_openai(self, prompt: dict) -> str:
         """Call OpenAI-compatible API."""
-        async with httpx.AsyncClient() as client:
-            response = await client.post(
-                f"{self.api_base}/v1/chat/completions",
-                headers={
-                    "Authorization": f"Bearer {self.api_key}",
-                    "Content-Type": "application/json",
-                },
-                json={
-                    "model": self.model,
-                    "temperature": self.temperature,
-                    "messages": [
-                        {"role": "system", "content": prompt["system"]},
-                        {"role": "user", "content": prompt["user"]},
-                    ],
-                },
-                timeout=60.0,
-            )
-            response.raise_for_status()
-            data = response.json()
-            return data["choices"][0]["message"]["content"]
+        if self.client is None:
+            self.client = httpx.AsyncClient(timeout=60.0)
+
+        response = await self.client.post(
+            f"{self.api_base}/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": self.model,
+                "temperature": self.temperature,
+                "messages": [
+                    {"role": "system", "content": prompt["system"]},
+                    {"role": "user", "content": prompt["user"]},
+                ],
+            },
+            timeout=60.0,
+        )
+        response.raise_for_status()
+        data = response.json()
+        return data["choices"][0]["message"]["content"]
 
     def _extract_thinking(self, response: str) -> str | None:
         """Extract <thinking>...</thinking> from response."""

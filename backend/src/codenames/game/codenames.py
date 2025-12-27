@@ -105,8 +105,8 @@ class CodenamesGame:
 
     # Max consecutive passes before stalemate (each team passing = 2 per round)
     MAX_CONSECUTIVE_PASSES = 10  # 5 full rounds of mutual cowardice
-    MAX_PASS_RATE = 0.7  # If you pass more than 70% of your turns, stalemate
-    MIN_TURNS_FOR_RATE = 10  # Don't check pass rate until this many guesser turns
+    MAX_PASS_RATE = 0.5  # If you pass more than 70% of your turns, stalemate
+    MIN_TURNS_FOR_RATE = 5  # Don't check pass rate until this many guesser turns
 
     def __init__(self, word_list: list[str] | None = None, theme: str = "default"):
         self.word_list = word_list or get_word_list(theme)

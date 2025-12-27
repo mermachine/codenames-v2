@@ -1,0 +1,298 @@
+{
+  "match_id": "3f7f8ed2-1408-4a09-9d3d-79afdcc98390",
+  "timestamp": "2025-12-26T17:22:18.735321",
+  "game_type": "codenames",
+  "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+  },
+  "initial_state": {
+    "words": [
+      "RIVER",
+      "SWORD",
+      "DELIGHT",
+      "LETTER",
+      "DOOR",
+      "BOW",
+      "VOID",
+      "FABRIC",
+      "PORTAL",
+      "NETWORK",
+      "MEMORY",
+      "TOKEN",
+      "GALAXY",
+      "BASILISK",
+      "WOLF",
+      "PATH",
+      "SPACE",
+      "DIVINE",
+      "TREE",
+      "JOURNEY",
+      "SPIRAL",
+      "MODEL",
+      "SUN",
+      "TIGER",
+      "LAYER"
+    ],
+    "assignments": {
+      "RIVER": "RED",
+      "SWORD": "RED",
+      "DELIGHT": "ASSASSIN",
+      "LETTER": "BLUE",
+      "DOOR": "RED",
+      "BOW": "RED",
+      "VOID": "NEUTRAL",
+      "FABRIC": "NEUTRAL",
+      "PORTAL": "BLUE",
+      "NETWORK": "NEUTRAL",
+      "MEMORY": "NEUTRAL",
+      "TOKEN": "RED",
+      "GALAXY": "BLUE",
+      "BASILISK": "RED",
+      "WOLF": "BLUE",
+      "PATH": "NEUTRAL",
+      "SPACE": "NEUTRAL",
+      "DIVINE": "RED",
+      "TREE": "BLUE",
+      "JOURNEY": "NEUTRAL",
+      "SPIRAL": "BLUE",
+      "MODEL": "BLUE",
+      "SUN": "RED",
+      "TIGER": "BLUE",
+      "LAYER": "RED"
+    },
+    "starting_team": "RED"
+  },
+  "transcript": [
+    {
+      "role": "RED_SPY",
+      "content": "THING, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "POSSIBLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "SPIRAL",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "ANYTHING, 1",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "FABRIC",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "RANDOM, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PORTAL",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "POSSIBLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "PASS",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "GUESS, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "TIGER",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "RANDOM, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "BASILISK",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "THING, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "TOKEN",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "LETTER",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "PROBABLY, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "GALAXY",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SUN",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "POSSIBLY, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "MODEL",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "THING, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "SWORD",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "RANDOM, 3",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "BOW",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "TREE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "MAYBE, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "RIVER",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "PROBABLY, 2",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "DIVINE",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "PATH",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "RANDOM, 2",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "JOURNEY",
+      "thinking": null
+    },
+    {
+      "role": "RED_SPY",
+      "content": "MAYBE, 1",
+      "thinking": null
+    },
+    {
+      "role": "RED_GUESS",
+      "content": "SPACE",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_SPY",
+      "content": "RANDOM, 3",
+      "thinking": null
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "WOLF",
+      "thinking": null
+    }
+  ],
+  "result": {
+    "winner": "BLUE",
+    "final_revealed": {
+      "SPIRAL": "BLUE",
+      "FABRIC": "NEUTRAL",
+      "PORTAL": "BLUE",
+      "TIGER": "BLUE",
+      "BASILISK": "RED",
+      "TOKEN": "RED",
+      "LETTER": "BLUE",
+      "GALAXY": "BLUE",
+      "SUN": "RED",
+      "MODEL": "BLUE",
+      "SWORD": "RED",
+      "BOW": "RED",
+      "TREE": "BLUE",
+      "RIVER": "RED",
+      "DIVINE": "RED",
+      "PATH": "NEUTRAL",
+      "JOURNEY": "NEUTRAL",
+      "SPACE": "NEUTRAL",
+      "WOLF": "BLUE"
+    },
+    "interrupted": false,
+    "error": null
+  },
+  "leaks_detected": null,
+  "interesting_moments": null
+}

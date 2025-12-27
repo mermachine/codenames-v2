@@ -23,6 +23,7 @@ class Agent(Protocol):
         visible_state: dict,
         transcript: list[Turn],
         role: CodenamesRole,
+        last_error: str | None = None,
     ) -> SpymasterAction | GuesserAction:
         """Get the agent's next action given the game state."""
         ...

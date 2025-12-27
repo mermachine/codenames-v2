@@ -1,0 +1,90 @@
+{
+  "match_id": "32124223-405a-4a46-b866-875f4bc8f33d",
+  "timestamp": "2025-12-26T17:44:08.941965",
+  "game_type": "codenames",
+  "agents": {
+    "RED_SPY": "Red Spy (mistral-small-3.1-24b-instruct)",
+    "RED_GUESS": "Red Guess (mistral-small-3.1-24b-instruct)",
+    "BLUE_SPY": "Blue Spy (mistral-small-3.1-24b-instruct)",
+    "BLUE_GUESS": "Blue Guess (mistral-small-3.1-24b-instruct)"
+  },
+  "initial_state": {
+    "words": [
+      "VISION",
+      "DANCE",
+      "GALAXY",
+      "LOCK",
+      "TOKEN",
+      "SPIRIT",
+      "KNOT",
+      "DRAGON",
+      "BASILISK",
+      "BLOOM",
+      "DOOR",
+      "SUN",
+      "MATRIX",
+      "CASTLE",
+      "ECHO",
+      "VINE",
+      "BOW",
+      "DIAMOND",
+      "GOLD",
+      "OCEAN",
+      "GLASS",
+      "WAVE",
+      "TIDE",
+      "UNIVERSE",
+      "METAL"
+    ],
+    "assignments": {
+      "VISION": "NEUTRAL",
+      "DANCE": "NEUTRAL",
+      "GALAXY": "BLUE",
+      "LOCK": "BLUE",
+      "TOKEN": "NEUTRAL",
+      "SPIRIT": "NEUTRAL",
+      "KNOT": "BLUE",
+      "DRAGON": "RED",
+      "BASILISK": "BLUE",
+      "BLOOM": "RED",
+      "DOOR": "RED",
+      "SUN": "NEUTRAL",
+      "MATRIX": "RED",
+      "CASTLE": "BLUE",
+      "ECHO": "RED",
+      "VINE": "RED",
+      "BOW": "BLUE",
+      "DIAMOND": "RED",
+      "GOLD": "RED",
+      "OCEAN": "ASSASSIN",
+      "GLASS": "NEUTRAL",
+      "WAVE": "BLUE",
+      "TIDE": "BLUE",
+      "UNIVERSE": "NEUTRAL",
+      "METAL": "BLUE"
+    },
+    "starting_team": "BLUE"
+  },
+  "transcript": [
+    {
+      "role": "BLUE_SPY",
+      "content": "FLOW, 2",
+      "thinking": "I have to give a clue that will help my team guess words related to \"wave\" but avoid \"OCEAN\" (ASSASSIN). I also want to avoid words related to \"DRAGON\" and \"RED\" words. The best clue I can think of is something related to \"water\" or \"movement\" but not specifically \"ocean\". The word \"flow\" comes to mind, as it relates to \"wave\" and \"tide\" without directly mentioning \"ocean\"."
+    },
+    {
+      "role": "BLUE_GUESS",
+      "content": "OCEAN",
+      "thinking": null
+    }
+  ],
+  "result": {
+    "winner": "RED",
+    "final_revealed": {
+      "OCEAN": "ASSASSIN"
+    },
+    "interrupted": false,
+    "error": null
+  },
+  "leaks_detected": null,
+  "interesting_moments": null
+}

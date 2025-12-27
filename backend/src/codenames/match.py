@@ -156,7 +156,7 @@ class Match:
 
         for attempt in range(self.max_retries):
             try:
-                action = await agent.get_action(visible, transcript, role)
+                action = await agent.get_action(visible, transcript, role, last_error)
 
                 # Validate action
                 if self._is_valid_action(action, state, role):

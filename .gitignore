@@ -26,3 +26,7 @@ Thumbs.db
 node_modules/
 dist/
 .angular/
+
+# AI
+CLAUDE.md
+.claude

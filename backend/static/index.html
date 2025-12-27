@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenames v2 - Archive Browser</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Codenames v2 - Archive Browser</h1>
+            <button id="startMatchBtn" class="btn-primary">Start New Match</button>
+        </header>
+
+        <section id="runningMatches" class="section">
+            <h2>Running Matches</h2>
+            <div id="runningMatchesList" class="match-list">
+                <p class="empty-state">No matches currently running</p>
+            </div>
+        </section>
+
+        <section id="archivedMatches" class="section">
+            <h2>Recent Matches</h2>
+            <div id="matchesList" class="match-list">
+                <p class="loading">Loading matches...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for starting new match -->
+    <div id="startMatchModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Start New Match</h2>
+            <form id="matchForm">
+                <div class="form-section">
+                    <h3>Red Team</h3>
+                    <div class="form-group">
+                        <label for="redSpy">Spymaster:</label>
+                        <select id="redSpy" name="redSpy">
+                            <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                            <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                            <option value="gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="redGuesser">Guesser:</label>
+                        <select id="redGuesser" name="redGuesser">
+                            <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                            <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                            <option value="gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Blue Team</h3>
+                    <div class="form-group">
+                        <label for="blueSpy">Spymaster:</label>
+                        <select id="blueSpy" name="blueSpy">
+                            <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                            <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                            <option value="gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="blueGuesser">Guesser:</label>
+                        <select id="blueGuesser" name="blueGuesser">
+                            <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                            <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
+                            <option value="gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Settings</h3>
+                    <div class="form-group">
+                        <label for="theme">Word Theme:</label>
+                        <select id="theme" name="theme">
+                            <option value="default">Default</option>
+                            <option value="classic">Classic</option>
+                            <option value="tech">Tech</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Start Match</button>
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for viewing match details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close">&times;</span>
+            <h2>Match Details</h2>
+            <div id="matchDetails">
+                <p class="loading">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

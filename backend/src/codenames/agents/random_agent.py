@@ -27,6 +27,7 @@ class RandomAgent:
         visible_state: dict,
         transcript: list[Turn],
         role: CodenamesRole,
+        last_error: str | None = None,
     ) -> SpymasterAction | GuesserAction:
         """Make a random move."""
         if role.is_spymaster:
