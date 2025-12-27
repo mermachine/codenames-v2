@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { GameService } from '../../services/game';
@@ -18,42 +18,40 @@ export class GameView implements OnInit {
   viewState: CodenamesState | null = null;
   initialState: CodenamesState | null = null;
 
+  error: string | null = null;
+
   constructor(
     private route: ActivatedRoute,
-    private gameService: GameService
+    private gameService: GameService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
-    console.log('GameView: Loading match', id);
     if (id) {
       this.gameService.getMatch(id).subscribe({
         next: (data) => {
-          console.log('GameView: Received data', data);
-          console.log('GameView: initial_state', data.initial_state);
-          console.log('GameView: transcript length', data.transcript?.length);
-
           this.match = data;
-          // Initialize
           try {
             this.initialState = GameLogic.getInitialState(data.initial_state);
-            console.log('GameView: initialState created', this.initialState);
+
+            // Start automatically at the END of the game
+            this.currentTurnIndex = data.transcript.length - 1;
+            this.updateViewState();
           } catch (e) {
-            console.error('GameView: Error in getInitialState', e);
+            console.error('Error parsing game state:', e);
+            this.error = 'Failed to parse game state.';
           }
-
-          // Start automatically at the END of the game
-          this.currentTurnIndex = data.transcript.length - 1;
-          console.log('GameView: currentTurnIndex', this.currentTurnIndex);
-
-          this.updateViewState();
-          console.log('GameView: viewState after update', this.viewState);
-          console.log('GameView: match && viewState =', !!(this.match && this.viewState));
+          this.cdr.detectChanges();
         },
         error: (err) => {
-          console.error('GameView: API Error', err);
+          console.error('Failed to load match:', err);
+          this.error = 'Match not found or failed to load.';
+          this.cdr.detectChanges();
         }
       });
+    } else {
+      this.error = 'No match ID provided.';
     }
   }
 

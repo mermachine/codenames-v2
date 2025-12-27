@@ -61,6 +61,11 @@
     </div>
 </div>
 
-<div *ngIf="!match" class="loading">
+<div *ngIf="!match && !error" class="loading">
     LOADING_NEURAL_RECORDS...
+</div>
+
+<div *ngIf="error" class="error-message">
+    ERROR: {{ error }} <br>
+    <a routerLink="/">[ RETURN TO ARCHIVE ]</a>
 </div>
