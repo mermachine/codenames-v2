@@ -98,7 +98,7 @@ async def run_match_with_callbacks(match: Match, match_id: str):
 
         # Archive it
         record = record_from_match_result(result)
-        archive.save(record)
+        await archive.save(record)
 
         # Send game end message
         await manager.broadcast(
@@ -214,7 +214,7 @@ async def create_match(config: MatchConfig):
 async def list_matches(limit: int = 20):
     """List recent matches from archive."""
     try:
-        recent = archive.list_recent(limit=limit)
+        recent = await archive.list_recent(limit=limit)
         return recent
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to list matches: {str(e)}")
@@ -241,7 +241,7 @@ async def get_match(match_id: str):
             return record
 
         # Finally check archive
-        record = archive.load(match_id)
+        record = await archive.load(match_id)
         if record:
             return record
 

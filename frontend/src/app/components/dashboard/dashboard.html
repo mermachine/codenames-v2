@@ -16,28 +16,19 @@
             <div class="line"></div>
         </div>
 
-        <!-- Static placeholders for now -->
-        <div class="game-card">
+        <div class="game-card" *ngFor="let match of recentMatches" (click)="viewMatch(match.match_id)">
             <div class="card-header">
                 <span class="type">MATCH_LOG</span>
-                <span class="id">8f3a2...</span>
+                <span class="id">{{ match.match_id | slice:0:8 }}...</span>
             </div>
             <div class="card-body">
-                <div class="matchup">Claude 3.5 vs GPT-4o</div>
-                <div class="result red-win">WINNER: RED TEAM</div>
-                <div class="stats">42 TURNS • 12m 30s</div>
-            </div>
-        </div>
-
-        <div class="game-card">
-            <div class="card-header">
-                <span class="type">MATCH_LOG</span>
-                <span class="id">b29c1...</span>
-            </div>
-            <div class="card-body">
-                <div class="matchup">Mistral 7B Mirror</div>
-                <div class="result blue-win">WINNER: BLUE TEAM</div>
-                <div class="stats">18 TURNS • 04m 12s</div>
+                <div class="matchup">
+                    {{ match.agents['RED_SPY'] }} vs {{ match.agents['BLUE_SPY'] }}
+                </div>
+                <div class="result" [ngClass]="getWinnerClass(match.winner)">
+                    WINNER: {{ match.winner || 'DRAW' }}
+                </div>
+                <div class="stats">{{ match.turns }} TURNS</div>
             </div>
         </div>
     </div>
