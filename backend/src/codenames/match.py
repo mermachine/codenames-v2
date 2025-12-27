@@ -167,11 +167,11 @@ class Match:
             except Exception as e:
                 last_error = str(e)
 
-        # All retries exhausted - return a safe default
-        if role.is_spymaster:
-            return SpymasterAction(clue="FORFEIT", count=0)
-        else:
-            return GuesserAction(guess="PASS")
+        # All retries exhausted - raise to end the game
+        raise RuntimeError(
+            f"Agent {getattr(agent, 'name', 'unknown')} failed after {self.max_retries} attempts. "
+            f"Last error: {last_error}"
+        )
 
     def _is_valid_action(
         self,
