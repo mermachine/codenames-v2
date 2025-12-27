@@ -29,7 +29,12 @@ app = FastAPI(title="Codenames v2 API", version="1.0.0")
 # Add CORS middleware for local development
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_origins=[
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:4200",
+        "http://127.0.0.1:4200",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -238,12 +243,12 @@ async def get_match(match_id: str):
         if match_id in match_results:
             result = match_results[match_id]
             record = record_from_match_result(result)
-            return record
+            return record.to_dict()
 
         # Finally check archive
         record = await archive.load(match_id)
         if record:
-            return record
+            return record.to_dict()
 
         raise HTTPException(status_code=404, detail="Match not found")
 
@@ -286,7 +291,7 @@ async def websocket_endpoint(websocket: WebSocket, match_id: str):
                     "turn_count": len(match._transcript),
                 }
             )
-        elif match_id in match_results or archive.load(match_id):
+        elif match_id in match_results or await archive.load(match_id):
             await websocket.send_json(
                 {
                     "type": "connected",

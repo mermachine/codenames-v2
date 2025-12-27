@@ -182,6 +182,9 @@ class CodenamesGame:
             current_clue=action,
             guesses_remaining=action.count + 1,  # Can guess count + 1
             starting_team=state.starting_team,
+            consecutive_passes=state.consecutive_passes,
+            total_passes=state.total_passes,
+            total_guess_turns=state.total_guess_turns,
         )
 
     def _apply_guess(

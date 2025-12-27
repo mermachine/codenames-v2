@@ -1,0 +1,228 @@
+.game-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.back-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.match-id {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.score-board {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.team-score {
+    text-align: right;
+    color: #555;
+    transition: all 0.3s;
+}
+
+.team-score.active {
+    color: #fff;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.team-score.red.active {
+    color: #ff4444;
+}
+
+.team-score.blue.active {
+    color: #4444ff;
+}
+
+.team-score .label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.team-score .score {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Layout */
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    flex-grow: 1;
+    overflow: hidden;
+    /* Prevent scrolling whole page */
+}
+
+/* Board */
+.board-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    aspect-ratio: 5/3.5;
+    /* Keeping specific aspect ratio */
+}
+
+.card {
+    background: #111;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: default;
+    transition: all 0.3s;
+}
+
+.card .word {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    z-index: 2;
+    text-align: center;
+    padding: 5px;
+}
+
+/* Card States */
+.card-type-red.revealed {
+    background: #5a1a1a;
+    border-color: #ff4444;
+    color: #fff;
+}
+
+.card-type-blue.revealed {
+    background: #1a1a5a;
+    border-color: #4444ff;
+    color: #fff;
+}
+
+.card-type-neutral.revealed {
+    background: #333;
+    color: #888;
+    border-color: #555;
+}
+
+.card-type-assassin.revealed {
+    background: #000;
+    border-color: #fff;
+    color: #fff;
+}
+
+/* Hidden state (spymaster view cheat? for now assume we see everything ONLY if we toggle a cheat mode. 
+   Currently logic is: revealed = shown color. hidden = neutral look.
+   Wait, "Archive View" usually shows everything. 
+   Let's keep it clean: Hidden cards are just dark. 
+*/
+.card.hidden {
+    color: #aaa;
+}
+
+/* Controls */
+.controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.controls button {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: var(--accent-color);
+    color: #000;
+}
+
+/* Log */
+.log-section {
+    border-left: 1px solid #333;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.log-section h3 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    color: #666;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+}
+
+.log-list {
+    overflow-y: auto;
+    flex-grow: 1;
+    font-size: 0.85rem;
+}
+
+.log-entry {
+    padding: 8px 5px;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+}
+
+.log-entry:hover {
+    background: #111;
+}
+
+.log-entry.current {
+    background: #1a1a1a;
+    border-left: 3px solid var(--accent-color);
+}
+
+.turn-num {
+    color: #555;
+    margin-right: 5px;
+}
+
+.role {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.role.red {
+    color: #bf4040;
+}
+
+.role.blue {
+    color: #4040bf;
+}
+
+.content {
+    color: #ccc;
+}

@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "start:backend": "cd backend && .venv/bin/python -m uvicorn src.codenames.api.server:app --reload || .\\.venv\\Scripts\\python.exe -m uvicorn src.codenames.api.server:app --reload",
+    "start:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn src.codenames.api.server:app --reload",
     "start:frontend": "cd frontend && npm start",
     "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\""
   },

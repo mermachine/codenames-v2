@@ -1,1 +1,66 @@
-<p>game-view works!</p>
+<div class="game-container" *ngIf="match && viewState">
+
+    <!-- HEADER -->
+    <header class="game-header">
+        <div class="match-info">
+            <a routerLink="/" class="back-link">[<-] BACK</a>
+                    <span class="match-id">MATCH_ID: {{ match.match_id }}</span>
+        </div>
+
+        <div class="score-board">
+            <div class="team-score red" [class.active]="viewState.current_team === 'RED'">
+                <span class="label">RED AGENTS</span>
+                <span class="score">{{ viewState.red_remaining }} REMAINING</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="team-score blue" [class.active]="viewState.current_team === 'BLUE'">
+                <span class="label">BLUE AGENTS</span>
+                <span class="score">{{ viewState.blue_remaining }} REMAINING</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="game-layout">
+
+        <!-- LEFT: BOARD -->
+        <div class="board-section">
+            <div class="board-grid">
+                <div class="card" *ngFor="let word of viewState.words" [ngClass]="getCardClass(word)">
+                    <div class="card-content">
+                        <span class="word">{{ word }}</span>
+                        <div class="scanlines"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button (click)="jumpToTurn(-1)">|&lt; START</button>
+                <button (click)="prevTurn()">&lt; PREV</button>
+                <span class="turn-counter">TURN {{ currentTurnIndex + 1 }} / {{ match.transcript.length }}</span>
+                <button (click)="nextTurn()">NEXT &gt;</button>
+                <button (click)="jumpToTurn(match.transcript.length - 1)">END &gt;|</button>
+            </div>
+        </div>
+
+        <!-- RIGHT: LOG -->
+        <div class="log-section">
+            <h3>TRANSCRIPT_LOG</h3>
+            <div class="log-list">
+                <div class="log-entry" *ngFor="let turn of match.transcript; let i = index"
+                    [class.current]="i === currentTurnIndex" (click)="jumpToTurn(i)">
+                    <span class="turn-num">[{{ i + 1 }}]</span>
+                    <span class="role" [class.red]="turn.role.includes('RED')"
+                        [class.blue]="turn.role.includes('BLUE')">
+                        {{ turn.role }}
+                    </span>
+                    <span class="content"> > {{ turn.content }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div *ngIf="!match" class="loading">
+    LOADING_NEURAL_RECORDS...
+</div>
