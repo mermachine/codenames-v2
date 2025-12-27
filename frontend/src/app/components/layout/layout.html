@@ -1,0 +1,37 @@
+<div class="terminal-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="logo-icon">◉</span>
+            <span class="logo-text">CODENAMES_V2</span>
+        </div>
+
+        <nav class="nav-links">
+            <a routerLink="/" class="nav-item">
+                <span class="icon">[D]</span> Dashboard
+            </a>
+            <div class="nav-section">
+                <h3>ACTIVE_PROCESSES</h3>
+                <div class="empty-list">No active games</div>
+            </div>
+            <div class="nav-section">
+                <h3>ARCHIVES</h3>
+                <div class="archive-list">
+                    <!-- We'll populate this dynamically later -->
+                    <div class="archive-item">
+                        <span class="match-id">8f3a...</span>
+                        <span class="status">COMPLETE</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="system-status">
+            <div>STATUS: ONLINE</div>
+            <div>UPTIME: 99.9%</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

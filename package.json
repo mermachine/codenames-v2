@@ -1,0 +1,29 @@
+{
+  "name": "codenames-v2",
+  "version": "1.0.0",
+  "description": "Codenames v2 is a complete, AI-driven game engine for the classic board game **Codenames**, where teams of AI agents compete to identify their secret words first. Four LLM agents (two teams of spymaster + guesser) work together, guided only by one-word clues and their language model reasoning.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start:backend": "cd backend && .venv/bin/python -m uvicorn src.codenames.api.server:app --reload || .\\.venv\\Scripts\\python.exe -m uvicorn src.codenames.api.server:app --reload",
+    "start:frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mermachine/codenames-v2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mermachine/codenames-v2/issues"
+  },
+  "homepage": "https://github.com/mermachine/codenames-v2#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
