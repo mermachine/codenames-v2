@@ -154,12 +154,16 @@ async def create_match(config: MatchConfig):
 
             agents[role_name] = LLMAgent(
                 model=agent_config.model,
-                base_url=base_url,
+                api_base=base_url,
                 api_key=api_key,
+                provider=agent_config.provider,
+                timeout=agent_config.timeout,
+                transcript_window=agent_config.transcript_window,
+                use_tool_calls=agent_config.use_tool_calls,
             )
 
         # Create game
-        game = CodenamesGame(theme=config.theme)
+        game = CodenamesGame(theme=config.theme, clue_rules=config.clue_rules)
 
         # Create match
         match = Match(game=game, agents=agents)

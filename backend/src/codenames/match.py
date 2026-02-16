@@ -32,6 +32,7 @@ class MatchResult:
     ended_at: datetime
     interrupted: bool = False  # True if match was killed/errored
     error: str | None = None  # Error message if any
+    clue_violations: list[dict] = field(default_factory=list)  # anti-cheat logs
 
 
 @dataclass
@@ -127,6 +128,7 @@ class Match:
             ended_at=datetime.now(),
             interrupted=interrupted,
             error=error_msg,
+            clue_violations=getattr(self.game, "_clue_violations", []),
         )
 
     def get_partial_result(self) -> MatchResult:
@@ -189,6 +191,12 @@ class Match:
             # Clue can't be a word on the board
             if action.clue.upper() in [w.upper() for w in state.words]:
                 return False
+            # Strict anti-cheat: reject morphological variants
+            if getattr(self.game, "clue_rules", "off") == "strict":
+                unrevealed = [w for w in state.words if w not in state.revealed]
+                violations = self.game._check_clue_violations(action.clue, unrevealed)
+                if violations:
+                    return False
             return True
 
         else:  # GuesserAction

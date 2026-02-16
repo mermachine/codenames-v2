@@ -3,9 +3,15 @@
 import random
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Self
+from typing import Literal, Self
 
 from .words import DEFAULT_WORDS, get_word_list
+
+# Clue validation modes:
+#   "strict"  — reject invalid clues (triggers retry)
+#   "monitor" — allow but log violations
+#   "off"     — no checking
+ClueRuleMode = Literal["strict", "monitor", "off"]
 
 
 class Team(Enum):
@@ -108,8 +114,15 @@ class CodenamesGame:
     MAX_PASS_RATE = 0.5  # If you pass more than 70% of your turns, stalemate
     MIN_TURNS_FOR_RATE = 5  # Don't check pass rate until this many guesser turns
 
-    def __init__(self, word_list: list[str] | None = None, theme: str = "default"):
+    def __init__(
+        self,
+        word_list: list[str] | None = None,
+        theme: str = "default",
+        clue_rules: ClueRuleMode = "monitor",
+    ):
         self.word_list = word_list or get_word_list(theme)
+        self.clue_rules = clue_rules
+        self._clue_violations: list[dict] = []
 
     def initial_state(self) -> CodenamesState:
         """Generate a new game board."""
@@ -169,10 +182,76 @@ class CodenamesGame:
         else:
             return self._apply_guess(state, action)
 
+    @property
+    def clue_violations(self) -> list[dict]:
+        """Logged clue violations (monitor mode)."""
+        return list(self._clue_violations)
+
+    def _check_clue_violations(self, clue: str, board_words: list[str]) -> list[str]:
+        """Check if clue is a morphological variant of any board word.
+
+        Returns list of violation descriptions (empty = clean).
+        """
+        violations = []
+        clue_lower = clue.lower()
+
+        for word in board_words:
+            word_lower = word.lower()
+
+            if clue_lower == word_lower:
+                violations.append(f"Clue '{clue}' is identical to board word '{word}'")
+                continue
+
+            # Substring containment (min 4 chars to avoid false positives)
+            if len(clue_lower) >= 4 and len(word_lower) >= 4:
+                if clue_lower in word_lower:
+                    violations.append(f"Clue '{clue}' is a substring of board word '{word}'")
+                elif word_lower in clue_lower:
+                    violations.append(f"Board word '{word}' is a substring of clue '{clue}'")
+
+            # Shared morphological stem
+            stem_clue = self._rough_stem(clue_lower)
+            stem_word = self._rough_stem(word_lower)
+            if stem_clue == stem_word and stem_clue and len(stem_clue) >= 4:
+                violations.append(
+                    f"Clue '{clue}' shares stem '{stem_clue}' with board word '{word}'"
+                )
+
+        return violations
+
+    @staticmethod
+    def _rough_stem(word: str) -> str:
+        """Very rough English stemming — strips common suffixes.
+
+        Not meant to be linguistically precise; just enough to catch
+        obvious morphological variants like COMPUTE/COMPUTING.
+        """
+        for suffix in [
+            "ting", "tion", "sion", "ning", "ring", "ling",
+            "ing", "ment", "ness", "able", "ible",
+            "ful", "less", "ous", "ive", "ence", "ance",
+            "ed", "er", "est", "ly", "al", "en", "es", "s",
+        ]:
+            if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+                return word[: -len(suffix)]
+        return word
+
     def _apply_clue(
         self, state: CodenamesState, action: SpymasterAction
     ) -> CodenamesState:
         """Apply a spymaster clue."""
+        # Monitor mode: log violations but allow play to continue
+        if self.clue_rules == "monitor":
+            unrevealed = [w for w in state.words if w not in state.revealed]
+            violations = self._check_clue_violations(action.clue, unrevealed)
+            if violations:
+                self._clue_violations.append({
+                    "clue": action.clue,
+                    "team": state.current_team.name,
+                    "violations": violations,
+                    "turn": state.total_guess_turns,
+                })
+
         return CodenamesState(
             words=state.words,
             assignments=state.assignments,

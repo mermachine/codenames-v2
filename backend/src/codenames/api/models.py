@@ -15,6 +15,13 @@ class AgentConfig(BaseModel):
     base_url: str | None = Field(
         default=None, description="Optional custom base URL for API"
     )
+    timeout: float = Field(default=60.0, description="API call timeout in seconds")
+    transcript_window: int | None = Field(
+        default=20, description="Transcript window size (None = full transcript)"
+    )
+    use_tool_calls: bool = Field(
+        default=True, description="Use structured output via tool calling"
+    )
 
 
 class MatchConfig(BaseModel):
@@ -25,6 +32,10 @@ class MatchConfig(BaseModel):
     blue_spy: AgentConfig
     blue_guesser: AgentConfig
     theme: str = Field(default="default", description="Word list theme")
+    clue_rules: str = Field(
+        default="monitor",
+        description="Clue validation mode: 'strict', 'monitor', or 'off'",
+    )
 
 
 class MatchStatus(BaseModel):
