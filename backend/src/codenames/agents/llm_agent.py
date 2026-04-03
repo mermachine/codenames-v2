@@ -322,7 +322,7 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
             body["tool_choice"] = {"type": "function", "function": {"name": tool["name"]}}
 
         response = await self.client.post(
-            f"{self.api_base}/v1/chat/completions",
+            f"{self.api_base}/chat/completions",
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
