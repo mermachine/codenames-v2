@@ -1,35 +1,41 @@
-<div class="dashboard-container">
-    <div class="hero-section">
-        <h1>// SYSTEM_READY</h1>
-        <p class="subtitle">Accessing Codenames v2 Neural Archives...</p>
-
-        <div class="action-bar">
-            <!-- These will eventually trigger modals/nav -->
-            <button class="btn-primary">INITIALIZE_NEW_SIMULATION</button>
-            <button class="btn-secondary">BROWSE_LOGS</button>
-        </div>
+<div class="dashboard">
+    <div class="header-row">
+        <h1>Dashboard</h1>
+        <button class="start-btn" (click)="showStartModal = true">Start New Match</button>
     </div>
 
-    <div class="recent-grid">
-        <div class="section-header">
-            <h2>RECENT_EXHIBITS</h2>
-            <div class="line"></div>
-        </div>
+    <!-- Running matches -->
+    <app-running-matches [matches]="runningMatches" />
 
-        <div class="game-card" *ngFor="let match of recentMatches" (click)="viewMatch(match.match_id)">
-            <div class="card-header">
-                <span class="type">MATCH_LOG</span>
-                <span class="id">{{ match.match_id | slice:0:8 }}...</span>
-            </div>
-            <div class="card-body">
-                <div class="matchup">
-                    {{ match.agents['RED_SPY'] }} vs {{ match.agents['BLUE_SPY'] }}
-                </div>
-                <div class="result" [ngClass]="getWinnerClass(match.winner)">
-                    WINNER: {{ match.winner || 'DRAW' }}
-                </div>
-                <div class="stats">{{ match.turns }} TURNS</div>
-            </div>
-        </div>
+    <!-- Filters (stubbed) -->
+    <div class="filters-row">
+        <select disabled>
+            <option>All Winners</option>
+            <option>Red</option>
+            <option>Blue</option>
+        </select>
+        <select disabled>
+            <option>All Models</option>
+        </select>
+        <select disabled>
+            <option>Newest First</option>
+            <option>Oldest First</option>
+        </select>
     </div>
+
+    <!-- Match list -->
+    <app-match-list
+        [matches]="matches"
+        [hasMore]="hasMore"
+        (matchSelected)="viewMatch($event)"
+        (loadMore)="loadMore()"
+    />
+
+    <!-- Start match modal -->
+    @if (showStartModal) {
+        <app-start-match-modal
+            (matchCreated)="onMatchCreated($event)"
+            (closed)="showStartModal = false"
+        />
+    }
 </div>

@@ -75,6 +75,19 @@ class Archive:
             conn.execute("CREATE INDEX IF NOT EXISTS idx_timestamp ON games(timestamp)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_winner ON games(winner)")
 
+            # Embedding analysis cache — one row per (match, turn, model)
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS analyses (
+                    match_id TEXT NOT NULL,
+                    turn_index INTEGER NOT NULL,
+                    embedding_model TEXT NOT NULL,
+                    analysis TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY (match_id, turn_index, embedding_model)
+                )
+            """)
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_analyses_match ON analyses(match_id)")
+
     def _migrate_jsonl(self):
         """One-time migration: import existing JSONL+JSON archives into SQLite.
 
@@ -180,6 +193,91 @@ class Archive:
         """List all games."""
         return await asyncio.to_thread(self._list_sync, None)
 
+    # --- Analysis cache ---
+
+    def _save_analysis_sync(
+        self, match_id: str, turn_index: int, embedding_model: str, analysis: dict
+    ):
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute(
+                """INSERT OR REPLACE INTO analyses
+                   (match_id, turn_index, embedding_model, analysis, created_at)
+                   VALUES (?, ?, ?, ?, ?)""",
+                (
+                    match_id,
+                    turn_index,
+                    embedding_model,
+                    json.dumps(analysis),
+                    datetime.now().isoformat(),
+                ),
+            )
+
+    def _load_analysis_sync(
+        self, match_id: str, turn_index: int, embedding_model: str
+    ) -> dict | None:
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.execute(
+                """SELECT analysis FROM analyses
+                   WHERE match_id = ? AND turn_index = ? AND embedding_model = ?""",
+                (match_id, turn_index, embedding_model),
+            )
+            row = cursor.fetchone()
+        if not row:
+            return None
+        return json.loads(row[0])
+
+    def _load_match_analyses_sync(
+        self, match_id: str, embedding_model: str | None = None
+    ) -> list[dict]:
+        with sqlite3.connect(self.db_path) as conn:
+            if embedding_model:
+                cursor = conn.execute(
+                    """SELECT turn_index, embedding_model, analysis, created_at
+                       FROM analyses WHERE match_id = ? AND embedding_model = ?
+                       ORDER BY turn_index""",
+                    (match_id, embedding_model),
+                )
+            else:
+                cursor = conn.execute(
+                    """SELECT turn_index, embedding_model, analysis, created_at
+                       FROM analyses WHERE match_id = ?
+                       ORDER BY turn_index""",
+                    (match_id,),
+                )
+            return [
+                {
+                    "turn_index": r[0],
+                    "embedding_model": r[1],
+                    "analysis": json.loads(r[2]),
+                    "created_at": r[3],
+                }
+                for r in cursor.fetchall()
+            ]
+
+    async def save_analysis(
+        self, match_id: str, turn_index: int, embedding_model: str, analysis: dict
+    ):
+        """Cache an embedding analysis result for a specific turn."""
+        await asyncio.to_thread(
+            self._save_analysis_sync, match_id, turn_index, embedding_model, analysis
+        )
+
+    async def load_analysis(
+        self, match_id: str, turn_index: int, embedding_model: str
+    ) -> dict | None:
+        """Load cached analysis for a specific turn. Returns None if not cached."""
+        return await asyncio.to_thread(
+            self._load_analysis_sync, match_id, turn_index, embedding_model
+        )
+
+    async def load_match_analyses(
+        self, match_id: str, embedding_model: str | None = None
+    ) -> list[dict]:
+        """Load all cached analyses for a match."""
+        return await asyncio.to_thread(
+            self._load_match_analyses_sync, match_id, embedding_model
+        )
+
 
 def record_from_match_result(result: Any, game_type: str = "codenames") -> GameRecord:
     """Convert a MatchResult to a GameRecord."""
@@ -200,6 +298,7 @@ def record_from_match_result(result: Any, game_type: str = "codenames") -> GameR
             "role": str(turn.role),
             "content": turn.content,
             "thinking": turn.thinking,
+            "targets": turn.targets,
         }
         for turn in result.transcript
     ]

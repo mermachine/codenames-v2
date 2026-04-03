@@ -27,8 +27,13 @@ SPYMASTER_TOOL = {
                 "minimum": 0,
                 "maximum": 9,
             },
+            "targets": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "The specific board words you intend this clue to point to. Must be words from YOUR team that are still unrevealed.",
+            },
         },
-        "required": ["clue", "count"],
+        "required": ["clue", "count", "targets"],
     },
 }
 
@@ -382,9 +387,13 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
     def _action_from_tool_result(self, result: dict, role: CodenamesRole) -> SpymasterAction | GuesserAction:
         """Convert a tool call result dict to a game action."""
         if role.is_spymaster:
+            targets = result.get("targets")
+            if targets:
+                targets = [t.upper().strip() for t in targets]
             return SpymasterAction(
                 clue=str(result["clue"]).upper().strip(),
                 count=int(result["count"]),
+                targets=targets,
             )
         else:
             word = str(result["word"]).upper().strip()

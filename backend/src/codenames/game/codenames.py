@@ -65,8 +65,10 @@ class SpymasterAction:
 
     clue: str
     count: int
+    targets: list[str] | None = None  # intended board words (not shown to guesser)
 
     def __str__(self) -> str:
+        # targets deliberately excluded — guesser only sees "CLUE, N"
         return f"{self.clue}, {self.count}"
 
 

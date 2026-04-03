@@ -1,0 +1,56 @@
+.match-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.match-table th {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.match-row {
+    cursor: pointer;
+}
+
+.match-row:hover {
+    background: var(--surface);
+}
+
+.match-row td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.red {
+    color: var(--red);
+    font-weight: 600;
+}
+
+.blue {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 24px;
+}
+
+.load-more {
+    text-align: center;
+    padding: 16px;
+}
+
+.load-more button {
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+}

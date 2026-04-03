@@ -1,0 +1,75 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+<div class="modal">
+    <div class="modal-header">
+        <h2>Start New Match</h2>
+        <button class="close-btn" (click)="closed.emit()">&times;</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="teams-row">
+            <fieldset class="team-config">
+                <legend>Red Team</legend>
+                <label>
+                    Spymaster
+                    <select formControlName="red_spy">
+                        @for (m of models; track m.model; let i = $index) {
+                            <option [value]="i">{{ m.label }}</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    Guesser
+                    <select formControlName="red_guesser">
+                        @for (m of models; track m.model; let i = $index) {
+                            <option [value]="i">{{ m.label }}</option>
+                        }
+                    </select>
+                </label>
+            </fieldset>
+
+            <fieldset class="team-config">
+                <legend>Blue Team</legend>
+                <label>
+                    Spymaster
+                    <select formControlName="blue_spy">
+                        @for (m of models; track m.model; let i = $index) {
+                            <option [value]="i">{{ m.label }}</option>
+                        }
+                    </select>
+                </label>
+                <label>
+                    Guesser
+                    <select formControlName="blue_guesser">
+                        @for (m of models; track m.model; let i = $index) {
+                            <option [value]="i">{{ m.label }}</option>
+                        }
+                    </select>
+                </label>
+            </fieldset>
+        </div>
+
+        <div class="settings-row">
+            <label>
+                Theme
+                <select formControlName="theme">
+                    <option value="default">Default</option>
+                    <option value="classic">Classic</option>
+                    <option value="tech">Tech</option>
+                </select>
+            </label>
+            <label>
+                Clue Rules
+                <select formControlName="clue_rules">
+                    <option value="monitor">Monitor</option>
+                    <option value="strict">Strict</option>
+                    <option value="off">Off</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="actions">
+            <button type="button" (click)="closed.emit()">Cancel</button>
+            <button type="submit">Start Match</button>
+        </div>
+    </form>
+</div>

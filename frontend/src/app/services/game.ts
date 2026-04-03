@@ -1,25 +1,46 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { GameRecord, GameSummary, MatchStatus } from '../models';
+import {
+  AnalysisResult,
+  GameRecord,
+  GameSummary,
+  MatchConfig,
+  MatchCreateResponse,
+  MatchStatus,
+} from '../models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GameService {
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
-  listMatches(): Observable<GameSummary[]> {
-    // Note: The backend endpoint is '/api/matches' (GET)
-    // It returns GameSummary objects (from index.jsonl)
-    return this.http.get<GameSummary[]>('/api/matches');
+  listMatches(limit?: number): Observable<GameSummary[]> {
+    let params = new HttpParams();
+    if (limit) {
+      params = params.set('limit', limit);
+    }
+    return this.http.get<GameSummary[]>('/api/matches', { params });
   }
 
   getMatch(id: string): Observable<GameRecord> {
     return this.http.get<GameRecord>(`/api/matches/${id}`);
   }
 
-  getRunningMatches(): Observable<any[]> {
-    return this.http.get<any[]>('/api/matches/running/list');
+  getRunningMatches(): Observable<MatchStatus[]> {
+    return this.http.get<MatchStatus[]>('/api/matches/running/list');
+  }
+
+  createMatch(config: MatchConfig): Observable<MatchCreateResponse> {
+    return this.http.post<MatchCreateResponse>('/api/matches', config);
+  }
+
+  analyzeMatch(id: string, turn?: number): Observable<AnalysisResult> {
+    let params = new HttpParams();
+    if (turn !== undefined) {
+      params = params.set('turn', turn);
+    }
+    return this.http.post<AnalysisResult>(`/api/matches/${id}/analyze`, null, { params });
   }
 }

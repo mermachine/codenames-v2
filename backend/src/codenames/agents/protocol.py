@@ -13,6 +13,7 @@ class Turn:
     role: CodenamesRole
     content: str
     thinking: str | None = None  # Private reasoning (for spymasters)
+    targets: list[str] | None = None  # Spymaster's intended target words
 
 
 class Agent(Protocol):

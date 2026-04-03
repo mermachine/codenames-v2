@@ -99,6 +99,7 @@ class Match:
                     thinking=getattr(agent, "thinking_log", [None])[-1]
                     if hasattr(agent, "thinking_log") and agent.thinking_log
                     else None,
+                    targets=getattr(action, "targets", None),
                 )
                 transcript.append(turn)
 

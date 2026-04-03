@@ -1,71 +1,245 @@
-<div class="game-container" *ngIf="match && viewState">
-
-    <!-- HEADER -->
-    <header class="game-header">
-        <div class="match-info">
-            <a routerLink="/" class="back-link">[<-] BACK</a>
-                    <span class="match-id">MATCH_ID: {{ match.match_id }}</span>
-        </div>
-
-        <div class="score-board">
-            <div class="team-score red" [class.active]="viewState.current_team === 'RED'">
-                <span class="label">RED AGENTS</span>
-                <span class="score">{{ viewState.red_remaining }} REMAINING</span>
+@if (match || isLive) {
+    <div class="game-container">
+        <header class="game-header">
+            <div class="header-left">
+                <a routerLink="/" class="back-link">&larr; Dashboard</a>
+                @if (match) {
+                    <span class="match-id">{{ match.match_id.slice(0, 12) }}</span>
+                }
+                @if (isLive) {
+                    <span class="live-badge">LIVE</span>
+                }
             </div>
-            <div class="vs">VS</div>
-            <div class="team-score blue" [class.active]="viewState.current_team === 'BLUE'">
-                <span class="label">BLUE AGENTS</span>
-                <span class="score">{{ viewState.blue_remaining }} REMAINING</span>
-            </div>
-        </div>
-    </header>
 
-    <div class="game-layout">
-
-        <!-- LEFT: BOARD -->
-        <div class="board-section">
-            <div class="board-grid">
-                <div class="card" *ngFor="let word of viewState.words" [ngClass]="getCardClass(word)">
-                    <div class="card-content">
-                        <span class="word">{{ word }}</span>
-                        <div class="scanlines"></div>
+            @if (viewState && match) {
+                <div class="scoreboard">
+                    <div class="team-info red" [class.active]="viewState.current_team === 'RED'">
+                        <span class="team-label">Red: {{ viewState.red_remaining }}</span>
+                        <span class="agent-name">Spy: {{ getAgentName('RED_SPY') }}</span>
+                        <span class="agent-name">Guess: {{ getAgentName('RED_GUESS') }}</span>
+                    </div>
+                    <span class="vs">vs</span>
+                    <div class="team-info blue" [class.active]="viewState.current_team === 'BLUE'">
+                        <span class="team-label">Blue: {{ viewState.blue_remaining }}</span>
+                        <span class="agent-name">Spy: {{ getAgentName('BLUE_SPY') }}</span>
+                        <span class="agent-name">Guess: {{ getAgentName('BLUE_GUESS') }}</span>
                     </div>
                 </div>
+            }
+        </header>
+
+        <div class="game-layout">
+            <div class="board-section">
+                @if (viewState) {
+                    <div class="board-grid">
+                        @for (word of viewState.words; track word) {
+                            <div [class]="getCardClass(word)">
+                                <span class="word">{{ word }}</span>
+                                @if (viewState.revealed[word]) {
+                                    <span class="type-label">{{ viewState.revealed[word] }}</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (!isLive) {
+                    <div class="controls">
+                        <button (click)="jumpToTurn(-1)">|&lt; Start</button>
+                        <button (click)="prevTurn()">&lt; Prev</button>
+                        <span class="turn-counter">
+                            Turn {{ currentTurnIndex + 2 }} / {{ (match?.transcript?.length || 0) + 1 }}
+                        </span>
+                        <button (click)="nextTurn()">Next &gt;</button>
+                        <button (click)="jumpToTurn((match?.transcript?.length || 1) - 1)">End &gt;|</button>
+
+                        @if (currentTurnIsClue) {
+                            <span class="controls-divider">|</span>
+                            <button class="analyze-btn" (click)="analyzeCurrentTurn()"
+                                [disabled]="analysisLoading">
+                                {{ analysisLoading ? 'Analyzing...' : 'Analyze clue' }}
+                            </button>
+                        }
+                    </div>
+                }
+
+                <!-- Embedding analysis results -->
+                @if (clueAnalysis) {
+                    <div class="analysis-panel">
+                        <div class="analysis-header">
+                            <h4>
+                                Embedding analysis: "{{ clueAnalysis.clue }}, {{ clueAnalysis.count }}"
+                                <span class="analysis-model">via {{ clueAnalysis.embedding_model }}</span>
+                            </h4>
+                            <button class="close-analysis" (click)="clearAnalysis()">&times;</button>
+                        </div>
+
+                        <!-- Summary stats -->
+                        <div class="analysis-summary">
+                            <!-- Guesses and their ranks -->
+                            <div class="summary-section">
+                                <div class="summary-label">Guesses</div>
+                                @for (g of guessedScores; track g.word) {
+                                    <div class="summary-guess">
+                                        <span class="rank-word"
+                                            [class.result-red]="g.card_type === 'RED'"
+                                            [class.result-blue]="g.card_type === 'BLUE'"
+                                            [class.result-neutral]="g.card_type === 'NEUTRAL'"
+                                            [class.result-assassin]="g.card_type === 'ASSASSIN'">
+                                            {{ g.word }}
+                                        </span>
+                                        <span class="summary-detail">rank #{{ g.rank }}, sim {{ g.similarity | number:'1.3-3' }}</span>
+                                        <span class="summary-detail">({{ g.card_type }})</span>
+                                    </div>
+                                }
+                                @if (guessedScores.length === 0) {
+                                    <span class="summary-detail">No guesses made</span>
+                                }
+                            </div>
+
+                            <!-- Closest own-team cards -->
+                            <div class="summary-section">
+                                <div class="summary-label">Closest own cards</div>
+                                @for (s of topOwnCards; track s.word) {
+                                    <div class="summary-item">
+                                        #{{ s.rank }} {{ s.word }}
+                                        <span class="summary-detail">{{ s.similarity | number:'1.3-3' }}</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Closest dangers -->
+                            <div class="summary-section">
+                                <div class="summary-label">Closest dangers</div>
+                                @for (s of topDangers; track s.word) {
+                                    <div class="summary-item" [class.is-assassin]="s.card_type === 'ASSASSIN'">
+                                        #{{ s.rank }} {{ s.word }}
+                                        <span class="summary-detail">
+                                            {{ s.similarity | number:'1.3-3' }}
+                                            @if (s.card_type === 'ASSASSIN') { (ASSASSIN) }
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Metrics -->
+                            @if (clueAnalysis.target_avg_rank !== null) {
+                                <div class="summary-section">
+                                    <div class="summary-label">Metrics</div>
+                                    <div class="summary-item">Tightness: {{ clueAnalysis.tightness! >= 0 ? '+' : '' }}{{ clueAnalysis.tightness | number:'1.4-4' }}</div>
+                                    <div class="summary-item">Safety gap: {{ clueAnalysis.safety_gap! >= 0 ? '+' : '' }}{{ clueAnalysis.safety_gap | number:'1.4-4' }}</div>
+                                    <div class="summary-item">Target avg rank: #{{ clueAnalysis.target_avg_rank | number:'1.1-1' }}</div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Full ranking (collapsible) -->
+                        <button class="toggle-ranking-btn" (click)="showFullRanking = !showFullRanking">
+                            {{ showFullRanking ? 'Hide' : 'Show' }} full board ranking
+                        </button>
+
+                        @if (showFullRanking) {
+                            <div class="analysis-ranking">
+                                @for (score of clueAnalysis.board_ranking; track score.word) {
+                                    <div class="ranking-row"
+                                        [class.is-target]="score.is_target"
+                                        [class.was-guessed]="score.was_guessed"
+                                        [class.is-assassin]="score.card_type === 'ASSASSIN'">
+                                        <span class="rank-num">{{ score.rank }}</span>
+                                        <span class="rank-word">{{ score.word }}</span>
+                                        <span class="rank-bar">
+                                            <span class="rank-bar-fill"
+                                                [class.bar-red]="score.card_type === 'RED'"
+                                                [class.bar-blue]="score.card_type === 'BLUE'"
+                                                [class.bar-neutral]="score.card_type === 'NEUTRAL'"
+                                                [class.bar-assassin]="score.card_type === 'ASSASSIN'"
+                                                [style.width.%]="score.similarity * 200">
+                                            </span>
+                                        </span>
+                                        <span class="rank-sim">{{ score.similarity | number:'1.3-3' }}</span>
+                                        <span class="rank-tags">
+                                            @if (score.is_target) { <span class="tag tag-target">TARGET</span> }
+                                            @if (score.was_guessed) { <span class="tag tag-guessed">GUESSED</span> }
+                                            @if (score.card_type === 'ASSASSIN') { <span class="tag tag-assassin">ASSASSIN</span> }
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (analysisError) {
+                    <div class="analysis-error">{{ analysisError }}</div>
+                }
             </div>
 
-            <div class="controls">
-                <button (click)="jumpToTurn(-1)">|&lt; START</button>
-                <button (click)="prevTurn()">&lt; PREV</button>
-                <span class="turn-counter">TURN {{ currentTurnIndex + 1 }} / {{ match.transcript.length }}</span>
-                <button (click)="nextTurn()">NEXT &gt;</button>
-                <button (click)="jumpToTurn(match.transcript.length - 1)">END &gt;|</button>
-            </div>
-        </div>
+            <div class="log-section">
+                <div class="log-header">
+                    <h3>Transcript</h3>
+                    <button class="toggle-thinking-btn" (click)="toggleAllThinking()">
+                        {{ showAllThinking ? 'Hide' : 'Show' }} thinking
+                    </button>
+                </div>
+                <div class="log-list">
+                    @for (turn of transcript; track $index; let i = $index) {
+                        <div class="log-entry"
+                            [class.current]="i === currentTurnIndex"
+                            [class.clue-entry]="isClue(turn)"
+                            [class.guess-entry]="!isClue(turn)"
+                            [class.round-start]="isNewRound(i)"
+                            (click)="isLive ? null : jumpToTurn(i)">
 
-        <!-- RIGHT: LOG -->
-        <div class="log-section">
-            <h3>TRANSCRIPT_LOG</h3>
-            <div class="log-list">
-                <div class="log-entry" *ngFor="let turn of match.transcript; let i = index"
-                    [class.current]="i === currentTurnIndex" (click)="jumpToTurn(i)">
-                    <span class="turn-num">[{{ i + 1 }}]</span>
-                    <span class="role" [class.red]="turn.role.includes('RED')"
-                        [class.blue]="turn.role.includes('BLUE')">
-                        {{ turn.role }}
-                    </span>
-                    <span class="content"> > {{ turn.content }}</span>
+                            <div class="log-main">
+                                @if (isClue(turn)) {
+                                    <!-- Clue turn -->
+                                    <span class="role" [class.red]="turn.role.includes('RED')"
+                                        [class.blue]="turn.role.includes('BLUE')">
+                                        {{ turn.role.includes('RED') ? 'Red' : 'Blue' }} spymaster
+                                    </span>
+                                    <span class="clue-text">{{ turn.content }}</span>
+                                } @else {
+                                    <!-- Guess turn -->
+                                    @let result = getGuessResult(turn);
+                                    <span class="role" [class.red]="turn.role.includes('RED')"
+                                        [class.blue]="turn.role.includes('BLUE')">
+                                        {{ turn.role.includes('RED') ? 'Red' : 'Blue' }} guesser
+                                    </span>
+                                    @if (result === 'PASS') {
+                                        <span class="guess-word pass">PASS</span>
+                                    } @else {
+                                        <span class="guess-word"
+                                            [class.result-red]="result === 'RED'"
+                                            [class.result-blue]="result === 'BLUE'"
+                                            [class.result-neutral]="result === 'NEUTRAL'"
+                                            [class.result-assassin]="result === 'ASSASSIN'">
+                                            {{ turn.content }}
+                                        </span>
+                                    }
+                                }
+                                @if (turn.thinking) {
+                                    <button class="thinking-toggle"
+                                        (click)="toggleThinking(i); $event.stopPropagation()"
+                                        [class.expanded]="isThinkingVisible(i)">
+                                        &#9662;
+                                    </button>
+                                }
+                            </div>
+
+                            @if (isThinkingVisible(i) && turn.thinking) {
+                                <pre class="inline-thinking">{{ turn.thinking }}</pre>
+                            }
+                        </div>
+                    }
                 </div>
             </div>
         </div>
-
     </div>
-</div>
-
-<div *ngIf="!match && !error" class="loading">
-    LOADING_NEURAL_RECORDS...
-</div>
-
-<div *ngIf="error" class="error-message">
-    ERROR: {{ error }} <br>
-    <a routerLink="/">[ RETURN TO ARCHIVE ]</a>
-</div>
+} @else if (error) {
+    <div class="error-state">
+        <p>{{ error }}</p>
+        <a routerLink="/">Back to Dashboard</a>
+    </div>
+} @else {
+    <div class="loading-state">Loading...</div>
+}

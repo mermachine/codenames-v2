@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from ..game import CodenamesGame, CodenamesRole
-from ..agents import LLMAgent
+from ..agents import LLMAgent, RandomAgent
 from ..match import Match, MatchResult
 from ..archive import Archive, record_from_match_result
 from .models import (
@@ -149,18 +149,21 @@ async def create_match(config: MatchConfig):
             ("BLUE_SPY", config.blue_spy),
             ("BLUE_GUESS", config.blue_guesser),
         ]:
-            base_url = get_base_url(agent_config.provider, agent_config.base_url)
-            api_key = get_api_key(agent_config.provider)
+            if agent_config.model == "random":
+                agents[role_name] = RandomAgent(role_name)
+            else:
+                base_url = get_base_url(agent_config.provider, agent_config.base_url)
+                api_key = get_api_key(agent_config.provider)
 
-            agents[role_name] = LLMAgent(
-                model=agent_config.model,
-                api_base=base_url,
-                api_key=api_key,
-                provider=agent_config.provider,
-                timeout=agent_config.timeout,
-                transcript_window=agent_config.transcript_window,
-                use_tool_calls=agent_config.use_tool_calls,
-            )
+                agents[role_name] = LLMAgent(
+                    model=agent_config.model,
+                    api_base=base_url,
+                    api_key=api_key,
+                    provider=agent_config.provider,
+                    timeout=agent_config.timeout,
+                    transcript_window=agent_config.transcript_window,
+                    use_tool_calls=agent_config.use_tool_calls,
+                )
 
         # Create game
         game = CodenamesGame(theme=config.theme, clue_rules=config.clue_rules)
@@ -198,7 +201,7 @@ async def create_match(config: MatchConfig):
                         "revealed": state.revealed,
                         "words": state.words,
                         "current_team": str(state.current_team),
-                        "current_phase": str(state.current_phase),
+                        "current_phase": str(state.phase),
                     },
                 },
             )
@@ -261,6 +264,77 @@ async def get_match(match_id: str):
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Failed to get match: {str(e)}"
+        )
+
+
+@app.post("/api/matches/{match_id}/analyze")
+async def analyze_match(match_id: str, turn: int | None = None):
+    """Run embedding analysis on a match (or a single turn).
+
+    Results are cached per (match_id, turn_index, embedding_model).
+    Subsequent calls return cached results without hitting the embedding API.
+
+    Query params:
+        turn: 0-based turn index to analyze a single clue turn.
+              If omitted, analyzes all clue turns in the game.
+    """
+    from ..analysis import EmbeddingAnalyzer
+    from dataclasses import asdict
+
+    try:
+        record = await archive.load(match_id)
+        if not record:
+            raise HTTPException(status_code=404, detail="Match not found")
+
+        analyzer = EmbeddingAnalyzer()
+
+        # Single turn — check cache first
+        if turn is not None:
+            cached = await archive.load_analysis(match_id, turn, analyzer.model)
+            if cached:
+                return {
+                    "match_id": match_id,
+                    "embedding_model": analyzer.model,
+                    "clues": [cached],
+                    "cached": True,
+                }
+
+        # Run analysis (full game or single turn)
+        result = await analyzer.analyze_game(
+            match_id=match_id,
+            board_words=record.initial_state["words"],
+            assignments=record.initial_state["assignments"],
+            transcript=record.transcript,
+            turn_index=turn,
+        )
+
+        # Cache each clue analysis
+        # We need the turn indices — find them from the transcript
+        clue_turn_indices = []
+        for i, t in enumerate(record.transcript):
+            if turn is not None and i != turn:
+                continue
+            if "SPY" in t["role"] and t["content"].split()[0] not in ("PASS", "FORFEIT"):
+                clue_turn_indices.append(i)
+
+        serialized_clues = []
+        for clue_analysis, turn_idx in zip(result.clues, clue_turn_indices):
+            clue_dict = asdict(clue_analysis)
+            await archive.save_analysis(match_id, turn_idx, analyzer.model, clue_dict)
+            serialized_clues.append(clue_dict)
+
+        return {
+            "match_id": result.match_id,
+            "embedding_model": result.embedding_model,
+            "clues": serialized_clues,
+            "cached": False,
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=500, detail=f"Analysis failed: {str(e)}"
         )
 
 

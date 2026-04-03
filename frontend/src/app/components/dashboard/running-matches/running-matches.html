@@ -1,0 +1,12 @@
+@if (matches.length > 0) {
+    <section class="running-section">
+        <h3>Running Matches ({{ matches.length }})</h3>
+        @for (match of matches; track match.match_id) {
+            <div class="running-row">
+                <span class="match-id">{{ match.match_id.slice(0, 8) }}...</span>
+                <span class="status">{{ match.status }}</span>
+                <a [routerLink]="['/match', match.match_id]" class="watch-link">Watch Live</a>
+            </div>
+        }
+    </section>
+}

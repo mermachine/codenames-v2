@@ -1,126 +1,37 @@
-.dashboard-container {
-    padding: 40px;
-    height: 100%;
-    overflow-y: auto;
+.dashboard {
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.hero-section {
-    margin-bottom: 60px;
-    border-bottom: 1px dashed #333;
-    padding-bottom: 40px;
-}
-
-h1 {
-    font-size: 3rem;
-    color: var(--text-color);
-    margin: 0 0 10px 0;
-    font-weight: 400;
-    letter-spacing: -2px;
-}
-
-.subtitle {
-    font-family: var(--font-ui);
-    color: #666;
-    margin-bottom: 30px;
-}
-
-.btn-primary,
-.btn-secondary {
-    padding: 12px 24px;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    cursor: pointer;
-    border: 1px solid var(--accent-color);
-    background: transparent;
-    color: var(--accent-color);
-    margin-right: 15px;
-    transition: all 0.2s;
-}
-
-.btn-primary:hover {
-    background: var(--accent-color);
-    color: #000;
-}
-
-.btn-secondary {
-    border-color: #666;
-    color: #888;
-}
-
-.btn-secondary:hover {
-    border-color: #fff;
-    color: #fff;
-}
-
-/* Grid */
-.recent-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-}
-
-.section-header {
-    grid-column: 1 / -1;
+.header-row {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 20px;
     margin-bottom: 20px;
 }
 
-.section-header h2 {
-    font-size: 1rem;
-    color: #888;
+.header-row h1 {
     margin: 0;
+    font-size: 22px;
 }
 
-.section-header .line {
-    flex-grow: 1;
-    height: 1px;
-    background: #222;
+.start-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: white;
 }
 
-.game-card {
-    border: 1px solid #333;
-    background: #0a0a0a;
-    padding: 15px;
-    transition: transform 0.2s;
-    cursor: pointer;
-}
 
-.game-card:hover {
-    transform: translateY(-2px);
-    border-color: #555;
-}
-
-.card-header {
+.filters-row {
     display: flex;
-    justify-content: space-between;
-    font-size: 0.7rem;
-    color: #555;
-    margin-bottom: 15px;
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
-.matchup {
-    font-family: var(--font-ui);
-    font-weight: bold;
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-}
-
-.result {
-    font-size: 0.8rem;
-    margin-bottom: 10px;
-}
-
-.red-win {
-    color: #ff4444;
-}
-
-.blue-win {
-    color: #4444ff;
-}
-
-.stats {
-    font-size: 0.7rem;
-    color: #666;
+.filters-row select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
 }

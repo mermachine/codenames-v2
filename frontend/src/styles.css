@@ -1,125 +1,53 @@
-/* Global Terminal Theme */
+/* Wireframe base — structure only, no decoration */
 :root {
-    --bg-color: #050505;
-    --text-color: #e0e0e0;
-    --accent-color: #00ff41; /* CRT Green */
-    --accent-dim: #008f11;
-    --border-color: #333;
-    --highlight: #222;
-    
-    --font-mono: "Courier New", Courier, monospace;
-    --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg: #0e0e10;
+    --text: #e0e0e0;
+    --text-muted: #777777;
+    --border: #2a2a2e;
+    --border-light: #1e1e22;
+    --accent: #aaaaaa;
+    --surface: #161618;
+    --red: #e05555;
+    --blue: #5588ee;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-mono);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
     height: 100vh;
     overflow: hidden;
 }
 
-/* Layout Grid */
-.terminal-container {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    height: 100vh;
-}
-
-/* Sidebar */
-.sidebar {
-    background: #0a0a0a;
-    border-right: 1px solid var(--border-color);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-}
-
-.brand {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--accent-color);
-    margin-bottom: 40px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.nav-links {
-    flex-grow: 1;
-}
-
-.nav-item {
-    display: block;
-    padding: 10px;
-    color: var(--text-color);
+a {
+    color: var(--accent);
     text-decoration: none;
-    border: 1px solid transparent;
-    margin-bottom: 5px;
-    transition: all 0.2s;
-    font-family: var(--font-ui);
-    font-size: 0.9rem;
 }
 
-.nav-item:hover {
-    background: var(--highlight);
-    border-color: var(--border-color);
-    color: var(--accent-color);
+a:hover {
+    text-decoration: underline;
 }
 
-.nav-section {
-    margin-top: 30px;
+button {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    cursor: pointer;
 }
 
-.nav-section h3 {
-    font-size: 0.7rem;
-    color: #666;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.archive-list {
-    font-size: 0.8rem;
-    color: #888;
-}
-
-.system-status {
-    border-top: 1px solid var(--border-color);
-    padding-top: 20px;
-    font-size: 0.7rem;
-    color: #555;
-    font-family: var(--font-mono);
-}
-
-/* Main Content */
-.main-content {
-    background: var(--bg-color);
-    position: relative;
-    overflow: hidden;
-}
-
-/* CRT Scanline Effect Overlay (Optional but cool) */
-.main-content::after {
-    content: " ";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%, 
-        rgba(0, 0, 0, 0.1) 50%
-    ), linear-gradient(
-        90deg, 
-        rgba(255, 0, 0, 0.03), 
-        rgba(0, 255, 0, 0.01), 
-        rgba(0, 0, 255, 0.03)
-    );
-    z-index: 2;
-    background-size: 100% 2px, 3px 100%;
-    pointer-events: none;
+select {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    background: var(--surface);
+    color: var(--text);
 }

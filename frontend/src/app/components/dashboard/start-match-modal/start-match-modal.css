@@ -1,0 +1,112 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 24px;
+    z-index: 101;
+    width: 540px;
+    max-width: 90vw;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.teams-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.team-config {
+    border: 1px solid var(--border);
+    padding: 12px;
+}
+
+.team-config legend {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.team-config label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.team-config select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.settings-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.settings-row label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.settings-row select {
+    display: block;
+    margin-top: 4px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.actions button {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.actions button[type="submit"] {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}

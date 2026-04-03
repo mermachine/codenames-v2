@@ -1,0 +1,33 @@
+.running-section {
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.running-section h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+}
+
+.running-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid var(--border-light);
+    font-size: 13px;
+}
+
+.match-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.status {
+    color: var(--text-muted);
+}
+
+.watch-link {
+    margin-left: auto;
+    font-weight: 600;
+}
