@@ -22,6 +22,7 @@ from src.codenames.game import CodenamesGame, CodenamesRole, Team
 from src.codenames.agents.llm_agent import LLMAgent
 from src.codenames.match import Match
 from src.codenames.archive import Archive, record_from_match_result
+from src.codenames.logging_helpers import make_header_printer
 
 API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 API_BASE = "https://openrouter.ai/api/v1"
@@ -83,16 +84,7 @@ async def main():
             make_agent(MISTRAL_MODEL, "Blue Guess (Mistral)"),
     }
 
-    state = game.initial_state()
-    log_and_print(f"Starting team: {state.current_team.name}")
-    log_and_print("\nBoard:")
-    for i in range(0, 25, 5):
-        log_and_print("  " + "  ".join(f"{w:12}" for w in state.words[i : i + 5]))
-
-    log("\n=== SECRET KEY ===")
-    for word, card_type in sorted(state.assignments.items(), key=lambda x: x[1].name):
-        log(f"  {word}: {card_type.name}")
-    log("==================\n")
+    on_state_change = make_header_printer(log_and_print, log)
 
     turn_count = 0
 
@@ -108,7 +100,7 @@ async def main():
         log(f"  Consecutive passes: {state.consecutive_passes}")
         print(f"  T{turn_count:3d} [{turn.role}] {turn.content}", flush=True)
 
-    match = Match(game=game, agents=agents, on_turn=on_turn)
+    match = Match(game=game, agents=agents, on_turn=on_turn, on_state_change=on_state_change)
     log_and_print("\n=== Game Start ===\n")
     print(f"(Full log: tail -f {LOG_PATH})\n", flush=True)
 

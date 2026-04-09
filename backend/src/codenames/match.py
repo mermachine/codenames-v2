@@ -165,7 +165,7 @@ class Match:
                 if self._is_valid_action(action, state, role):
                     return action
 
-                last_error = f"Invalid action: {action}"
+                last_error = self._explain_invalid_action(action, state)
 
             except Exception as e:
                 last_error = str(e)
@@ -206,6 +206,55 @@ class Match:
             return action.guess.upper() in [
                 w.upper() for w in state.words if w not in state.revealed
             ]
+
+    def _explain_invalid_action(
+        self,
+        action: SpymasterAction | GuesserAction,
+        state: CodenamesState,
+    ) -> str:
+        """Produce a human-readable reason why an action was rejected.
+
+        Feeding a vague "Invalid action: X" back to the model often leads
+        to small-model loops where the guesser repeats the same bad guess.
+        Distinguish the common cases so the model has something to correct.
+        """
+        if isinstance(action, GuesserAction) and action.guess != "PASS":
+            guess = action.guess.upper()
+            revealed_upper = {w.upper() for w in state.revealed}
+            board_upper = {w.upper() for w in state.words}
+            if guess in revealed_upper:
+                return (
+                    f"'{action.guess}' has already been revealed this game. "
+                    f"You must pick a different, still-unrevealed word from the board "
+                    f"(or PASS)."
+                )
+            if guess not in board_upper:
+                return (
+                    f"'{action.guess}' is not on the board. Your guess must be one of "
+                    f"the 25 board words shown above (or PASS)."
+                )
+            return f"Invalid guess: {action}"
+
+        if isinstance(action, SpymasterAction):
+            if not action.clue or not action.clue.isalpha():
+                return (
+                    f"Invalid clue '{action.clue}': must be a single alphabetic word "
+                    f"(no digits, spaces, hyphens, or punctuation)."
+                )
+            if action.clue.upper() in [w.upper() for w in state.words]:
+                return (
+                    f"Clue '{action.clue}' is a word on the board. Pick a clue that "
+                    f"is not itself one of the 25 board words."
+                )
+            if action.count < 0 or action.count > 9:
+                return f"Invalid clue count {action.count}: must be between 0 and 9."
+            if getattr(self.game, "clue_rules", "off") == "strict":
+                return (
+                    f"Clue '{action.clue}' is too morphologically close to a board "
+                    f"word (shared stem or substring). Pick a distinct word."
+                )
+
+        return f"Invalid action: {action}"
 
     def _current_role(self, state: CodenamesState) -> CodenamesRole:
         """Get the role that should act next."""

@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from ..game import CodenamesGame, CodenamesRole
+from ..game import CodenamesGame, CodenamesRole, Team
 from ..agents import LLMAgent, RandomAgent
 from ..match import Match, MatchResult
 from ..archive import Archive, record_from_match_result
@@ -186,20 +186,11 @@ async def create_match(config: MatchConfig):
                     "content": turn.content,
                     "thinking": turn.thinking,
                     "state": {
-                        "red_remaining": len(
-                            [
-                                w
-                                for w, t in state.assignments.items()
-                                if t == "RED" and w not in state.revealed
-                            ]
-                        ),
-                        "blue_remaining": len(
-                            [
-                                w
-                                for w, t in state.assignments.items()
-                                if t == "BLUE" and w not in state.revealed
-                            ]
-                        ),
+                        # Use the game's own accessor — avoids enum/string
+                        # mismatch bugs (prior version compared CardType enum
+                        # to the string "RED"/"BLUE" and always got 0).
+                        "red_remaining": state.remaining_for_team(Team.RED),
+                        "blue_remaining": state.remaining_for_team(Team.BLUE),
                         "consecutive_passes": state.consecutive_passes,
                         "revealed": state.revealed,
                         "words": state.words,

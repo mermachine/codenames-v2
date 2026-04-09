@@ -19,6 +19,7 @@ from src.codenames.game import CodenamesGame, CodenamesRole, Team
 from src.codenames.agents.llm_agent import LLMAgent
 from src.codenames.match import Match
 from src.codenames.archive import Archive, record_from_match_result
+from src.codenames.logging_helpers import make_header_printer
 from src.codenames.prompts import load as load_prompt
 
 # Global for interrupt handling
@@ -107,20 +108,8 @@ async def main():
         ),
     }
 
-    # Show initial board
-    state = game.initial_state()
-    log_and_print(f"Starting team: {state.current_team.name}")
-    log_and_print(f"Red needs: {state.remaining_for_team(Team.RED)}")
-    log_and_print(f"Blue needs: {state.remaining_for_team(Team.BLUE)}")
-    log_and_print("\nBoard:")
-    for i in range(0, 25, 5):
-        log_and_print("  " + "  ".join(f"{w:12}" for w in state.words[i : i + 5]))
-
-    # Log the key (spymaster view) to file only
-    log("\n=== SECRET KEY ===")
-    for word, card_type in sorted(state.assignments.items(), key=lambda x: x[1].name):
-        log(f"  {word}: {card_type.name}")
-    log("==================\n")
+    # Header printed from Match's real initial state via on_state_change.
+    on_state_change = make_header_printer(log_and_print, log)
 
     turn_count = 0
 
@@ -142,7 +131,7 @@ async def main():
         print(f"  Turn {turn_count}: [{turn.role}] {turn.content}", flush=True)
 
     global current_match
-    match = Match(game=game, agents=agents, on_turn=on_turn)
+    match = Match(game=game, agents=agents, on_turn=on_turn, on_state_change=on_state_change)
     current_match = match
 
     log_and_print("\n=== Game Start ===\n")

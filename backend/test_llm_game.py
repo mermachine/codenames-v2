@@ -5,6 +5,7 @@ from src.codenames.game import CodenamesGame, CodenamesRole, Team
 from src.codenames.agents import LLMAgent
 from src.codenames.match import Match
 from src.codenames.archive import Archive, record_from_match_result
+from src.codenames.logging_helpers import make_header_printer
 
 import os
 
@@ -59,22 +60,15 @@ async def main():
         ),
     }
 
-    # Show initial board
-    state = game.initial_state()
-    print(f"Starting team: {state.current_team.name}")
-    print(f"Red needs: {state.remaining_for_team(state.current_team)}")
-    print(f"Blue needs: {state.remaining_for_team(state.current_team)}")
-    print("\nBoard:")
-    for i in range(0, 25, 5):
-        print("  " + "  ".join(state.words[i : i + 5]))
-    print()
+    # Header printed from Match's real initial state via on_state_change.
+    on_state_change = make_header_printer(print)
 
     async def on_turn(turn, state):
         print(f"[{turn.role}]: {turn.content}", flush=True)
         if turn.thinking:
             print(f"  (thinking: {turn.thinking[:100]}...)" if len(turn.thinking) > 100 else f"  (thinking: {turn.thinking})", flush=True)
 
-    match = Match(game=game, agents=agents, on_turn=on_turn)
+    match = Match(game=game, agents=agents, on_turn=on_turn, on_state_change=on_state_change)
 
     print("=== Game Start ===\n", flush=True)
     result = await match.run()
