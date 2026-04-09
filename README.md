@@ -117,11 +117,6 @@ codenames-v2/
     └── roadmap.md                 # Planned features & extensions
 ```
 
-## Documentation
-
-- [Architecture Reference](docs/architecture.md) — game engine internals, data models, logic flows, design principles
-- [Roadmap](docs/roadmap.md) — planned features and extension ideas
-
 ## Word Lists
 
 Three themed word lists are available, selected at game creation:
