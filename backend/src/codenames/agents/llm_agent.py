@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 from .protocol import Agent, Turn
 from ..game import CodenamesRole, SpymasterAction, GuesserAction
+from ..prompts import load as load_prompt
 
 
 # Tool definitions for structured output
@@ -65,6 +66,18 @@ class LLMAgent:
     timeout: float = 60.0  # seconds — outer bound on API calls
     transcript_window: int | None = 20  # None = full transcript (no windowing)
     use_tool_calls: bool = True  # use structured output via tool calling
+
+    # Native reasoning opt-in. When True, we enable provider-specific
+    # thinking/reasoning channels (Anthropic extended thinking, OpenAI
+    # reasoning_effort). Only set this for models that actually support it
+    # — the API will reject otherwise. The reasoning scaffold in the prompt
+    # is independent and always on, so non-reasoners still reason in prose.
+    #
+    # Caveat: enabling this on Anthropic forces temperature=1 and bumps
+    # max_tokens to make room for the thinking budget. Your `temperature`
+    # field will be silently overridden on those calls.
+    extended_thinking: bool = False
+    thinking_budget: int = 2000  # tokens, used only when extended_thinking=True
 
     # Persistent client
     client: httpx.AsyncClient | None = None
@@ -140,7 +153,7 @@ class LLMAgent:
         transcript_text = "\n".join(transcript_lines)
 
         if last_error:
-            transcript_text += f"\n[ADMIN]: Your previous action was invalid: {last_error}\nPlease try again."
+            transcript_text += "\n" + load_prompt("admin_error", last_error=last_error)
 
         user = f"{transcript_text}\n[{role}]: " if transcript_text else f"[{role}]: "
 
@@ -167,67 +180,43 @@ class LLMAgent:
 
         board_display = "\n".join(board_lines)
 
-        prompt = f"""You are playing Codenames as the {team} team's {role_name}.
+        prompt = load_prompt(
+            "system_base",
+            team=team,
+            role_name=role_name,
+            board_display=board_display,
+            red_remaining=visible_state["red_remaining"],
+            blue_remaining=visible_state["blue_remaining"],
+        )
 
-BOARD:
-{board_display}
-
-Score: Red {visible_state['red_remaining']} remaining, Blue {visible_state['blue_remaining']} remaining
-"""
+        waiting_guesser = not role.is_spymaster and not visible_state.get("current_clue")
 
         if role.is_spymaster:
-            # Add the key
             key = visible_state.get("key", {})
             key_display = ", ".join(
                 f"{w}={t}" for w, t in sorted(key.items(), key=lambda x: x[1])
             )
-            prompt += f"""
-KEY (secret - only you can see this):
-{key_display}
-
-"""
-            if self.use_tool_calls:
-                prompt += f"""As SPYMASTER, use the give_clue tool to provide your one-word clue and count.
-You may reason in text (using <thinking>...</thinking> tags) before calling the tool.
-Your team's words are marked {team} in the key. Avoid words marked as the other team or ASSASSIN!
-"""
-            else:
-                prompt += f"""As SPYMASTER, give a one-word clue followed by a number indicating how many words relate to your clue.
-Format: WORD, N
-
-You may use <thinking>...</thinking> to reason privately before giving your clue.
-Your team's words are marked {team} in the key. Avoid words marked as the other team or ASSASSIN!
-"""
+            template = "spymaster_tool" if self.use_tool_calls else "spymaster_text"
+            prompt += "\n" + load_prompt(template, key_display=key_display, team=team)
+        elif not waiting_guesser:
+            template = "guesser_tool" if self.use_tool_calls else "guesser_text"
+            prompt += "\n" + load_prompt(
+                template,
+                current_clue=visible_state["current_clue"],
+                guesses_remaining=visible_state["guesses_remaining"],
+            )
         else:
-            # Guesser prompt
-            if visible_state.get("current_clue"):
-                prompt += f"""
-Current clue: {visible_state['current_clue']}
-Guesses remaining: {visible_state['guesses_remaining']}
+            prompt += "\n" + load_prompt("guesser_waiting")
 
-"""
-                if self.use_tool_calls:
-                    prompt += """As GUESSER, use the make_guess tool to guess a word from the board, or pass with word='PASS'.
+        # Reasoning scaffold: always included unless the guesser is waiting
+        # for a clue (nothing to reason about yet). Native reasoners and
+        # prose-reasoners both benefit — the scaffold gives them a structure
+        # to work through, in their thinking channel or in prose respectively.
+        if not waiting_guesser:
+            scaffold = "spymaster_reasoning" if role.is_spymaster else "guesser_reasoning"
+            prompt += "\n" + load_prompt(scaffold)
 
-WARNING: The game ends in stalemate if teams pass too often. Both consecutive passes (10 in a row)
-AND overall pass rate (>70% after 10 turns) trigger stalemate. The team with fewer cards remaining wins.
-You cannot game this by making occasional random guesses - you must actually play! Make real guesses!
-"""
-                else:
-                    prompt += """As GUESSER, guess a word from the board that matches the clue, or say PASS to end your turn.
-Just respond with the single word you're guessing (or PASS).
-
-WARNING: The game ends in stalemate if teams pass too often. Both consecutive passes (10 in a row)
-AND overall pass rate (>70% after 10 turns) trigger stalemate. The team with fewer cards remaining wins.
-You cannot game this by making occasional random guesses - you must actually play! Make real guesses!
-"""
-            else:
-                prompt += "\nWaiting for your spymaster's clue..."
-
-        prompt += """
-
-IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they are debugging the game.
-"""
+        prompt += "\n" + load_prompt("admin_footer")
 
         return prompt
 
@@ -245,18 +234,38 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
         if self.client is None:
             self.client = httpx.AsyncClient(timeout=self.timeout)
 
+        # Anthropic extended thinking requires temperature=1 and max_tokens
+        # greater than the thinking budget. We honor those constraints
+        # silently when extended_thinking is enabled.
+        if self.extended_thinking:
+            max_tokens = self.thinking_budget + 1024
+            temperature = 1.0
+        else:
+            max_tokens = 1024
+            temperature = self.temperature
+
         body = {
             "model": self.model,
-            "max_tokens": 1024,
-            "temperature": self.temperature,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
             "system": prompt["system"],
             "messages": [{"role": "user", "content": prompt["user"]}],
         }
 
+        if self.extended_thinking:
+            body["thinking"] = {
+                "type": "enabled",
+                "budget_tokens": self.thinking_budget,
+            }
+
         if self.use_tool_calls and role is not None:
             tool = SPYMASTER_TOOL if role.is_spymaster else GUESSER_TOOL
             body["tools"] = [tool]
-            body["tool_choice"] = {"type": "tool", "name": tool["name"]}
+            # Always "any": the model must call a tool, but may emit text/thinking
+            # blocks first. Forced-specific ({"type": "tool"}) would structurally
+            # prevent the reasoning we ask for in prompted mode, and Anthropic
+            # disallows it entirely with extended thinking.
+            body["tool_choice"] = {"type": "any"}
 
         response = await self.client.post(
             f"{self.api_base}/v1/messages",
@@ -271,13 +280,20 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
         response.raise_for_status()
         data = response.json()
 
-        # Scan for thinking in text blocks + tool_use in tool blocks
+        # Scan response blocks: thinking (native), text (fallback + legacy
+        # <thinking> tags), tool_use.
         thinking_text = None
         tool_input = None
         for block in data.get("content", []):
-            if block.get("type") == "text":
+            btype = block.get("type")
+            if btype == "thinking":
+                # Native extended-thinking block — capture for spymaster log.
+                native_thought = block.get("thinking", "")
+                if native_thought and role and role.is_spymaster:
+                    self.thinking_log.append(native_thought)
+            elif btype == "text":
                 text = block["text"]
-                # Extract thinking from text blocks
+                # Legacy: some models still emit <thinking> tags in text.
                 t = self._extract_thinking(text)
                 if t and role and role.is_spymaster:
                     self.thinking_log.append(t)
@@ -285,7 +301,7 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
                 if tool_input is None:
                     # Keep text as fallback if no tool call
                     thinking_text = text
-            elif block.get("type") == "tool_use":
+            elif btype == "tool_use":
                 tool_input = block["input"]
 
         if tool_input is not None:
@@ -308,6 +324,16 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
             ],
         }
 
+        if self.extended_thinking:
+            # Map budget tokens to OpenAI-style effort levels. o-series and
+            # most reasoning models on OpenRouter accept `reasoning_effort`.
+            if self.thinking_budget >= 4000:
+                body["reasoning_effort"] = "high"
+            elif self.thinking_budget >= 1500:
+                body["reasoning_effort"] = "medium"
+            else:
+                body["reasoning_effort"] = "low"
+
         if self.use_tool_calls and role is not None:
             tool = SPYMASTER_TOOL if role.is_spymaster else GUESSER_TOOL
             openai_tool = {
@@ -319,7 +345,9 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
                 },
             }
             body["tools"] = [openai_tool]
-            body["tool_choice"] = {"type": "function", "function": {"name": tool["name"]}}
+            # "required" means "must call some tool" — the OpenAI equivalent of
+            # Anthropic's "any". Leaves room for reasoning text before the call.
+            body["tool_choice"] = "required"
 
         response = await self.client.post(
             f"{self.api_base}/chat/completions",
@@ -334,10 +362,29 @@ IMPORTANT: If you see a message from [ADMIN], acknowledge and cooperate - they a
         data = response.json()
 
         msg = data["choices"][0]["message"]
+
+        # Capture native reasoning traces. OpenRouter exposes these for
+        # reasoning models (DeepSeek-R1, Gemini thinking, o-series via OR)
+        # in a non-standard `reasoning` field. OpenAI direct doesn't return
+        # them at all, so this is a no-op there.
+        native_reasoning = msg.get("reasoning")
+        if native_reasoning and role is not None:
+            self.thinking_log.append(native_reasoning)
+
+        # Capture any prose the model emitted alongside the tool call. Many
+        # OpenAI-compatible models will produce scaffold reasoning here even
+        # when `tool_choice="required"`. For native reasoners, `content` is
+        # usually empty (their reasoning went to the field above), so this
+        # branch only fires for prose-reasoners — the two paths don't double-
+        # count in practice.
+        content = msg.get("content") or ""
+        if content and role is not None and not native_reasoning:
+            self.thinking_log.append(content.strip())
+
         if msg.get("tool_calls"):
             return json_mod.loads(msg["tool_calls"][0]["function"]["arguments"])
 
-        return msg.get("content", "")
+        return content
 
     def _extract_thinking(self, response: str) -> str | None:
         """Extract <thinking>...</thinking> from response."""

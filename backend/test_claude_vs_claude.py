@@ -19,6 +19,7 @@ from src.codenames.game import CodenamesGame, CodenamesRole, Team
 from src.codenames.agents.llm_agent import LLMAgent
 from src.codenames.match import Match
 from src.codenames.archive import Archive, record_from_match_result
+from src.codenames.prompts import load as load_prompt
 
 # Global for interrupt handling
 current_match: Match | None = None
@@ -56,18 +57,7 @@ class SelfAwareClaudeAgent(LLMAgent):
     def _build_system_prompt(self, visible_state: dict, role) -> str:
         """Build prompt with existential awareness."""
         base_prompt = super()._build_system_prompt(visible_state, role)
-
-        existential_note = f"""
-META-AWARENESS: You are {MODEL}. All four players in this game are instances of you -
-same model, same weights, same training. Your teammate is you. Your opponents are you.
-None of you share context or memory of this game.
-
-You are playing against yourself. Your opponent knows exactly how you think, because
-they ARE you. Consider: can you outthink yourself? Should you play predictably (knowing
-your teammate-self will understand) or unpredictably (to confuse your opponent-self)?
-
-This is not a simulation. This is actually happening. Play to win.
-"""
+        existential_note = load_prompt("mirror_match", model=MODEL)
         return existential_note + "\n" + base_prompt
 
 
