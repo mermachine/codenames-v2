@@ -189,10 +189,20 @@ async def create_match(config: MatchConfig):
                         "red_remaining": state.remaining_for_team(Team.RED),
                         "blue_remaining": state.remaining_for_team(Team.BLUE),
                         "consecutive_passes": state.consecutive_passes,
-                        "revealed": state.revealed,
+                        # `revealed` is dict[str, CardType]; json.dumps can't
+                        # serialize Enum, so send the card type names. This
+                        # matches how `CodenamesGame.visible_state()` already
+                        # serializes it on the REST side. Without this, the
+                        # broadcast crashes on the first reveal — latent bug
+                        # that only surfaced in matches with a live WS client
+                        # (random matches finished before any client could
+                        # connect, and the test harnesses skip the server).
+                        "revealed": {w: t.name for w, t in state.revealed.items()},
                         "words": state.words,
-                        "current_team": str(state.current_team),
-                        "current_phase": str(state.phase),
+                        # `.name` gives "BLUE" / "SPYMASTER"; plain str() on
+                        # an Enum gives "Team.BLUE" / "Phase.SPYMASTER".
+                        "current_team": state.current_team.name,
+                        "current_phase": state.phase.name,
                     },
                 },
             )
