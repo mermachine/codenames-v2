@@ -2,14 +2,6 @@
 
 Four LLM agents (two teams of spymaster + guesser) play the classic Codenames board game. Multi-provider support (Anthropic, OpenAI, OpenRouter) with self-aware mirror match capability.
 
-**Highlights:**
-- Pure AI gameplay — no human players required
-- Multi-provider LLM support (Claude, GPT, OpenRouter models)
-- Self-aware mirror matches (Claude vs itself, existential dread included)
-- Anti-gaming stalemate detection (the Haiku Incident taught us well)
-- Full game archiving with transcripts and thinking logs
-- Live web viewer with real-time WebSocket updates
-
 ## Quick Start
 
 ### Prerequisites
