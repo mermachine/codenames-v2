@@ -23,28 +23,11 @@ Ideas and planned features for Codenames v2. Some are close, some are far. All a
 Swiss-system tournaments with ELO ratings. Run a bracket of model matchups, track performance over time, surface which architectures dominate at which roles.
 
 ### Human-AI Hybrid
-Mixed teams — human spymaster with AI guesser, or vice versa. The web frontend already has the bones for this; needs input handling and turn-wait logic.
+Mixed teams — human spymaster with AI guesser, or vice versa.
 
 ### Variant Games
 - **Spicy Codenames** — modified rules (e.g., multi-word clues, timed turns)
-- **Codenames Pictures** — multimodal board using image descriptions
-- **Duet Mode** — cooperative variant where both teams share partial information
-
----
-
-## Analysis & Intelligence
-
-### Adversarial Analysis
-Detect spymaster clue leaks — cases where clue construction inadvertently reveals information about non-target cards. Flag suspicious patterns across games. The anti-cheat monitor mode is a first step; deeper analysis could cross-reference clue vectors with board topology.
-
-### Cross-Model Analysis
-Compare coordination strategies across architectures. Which models make better spymasters vs guessers? Do certain model pairs synergize? SQLite archive now makes querying across games feasible.
-
-### Meta-Learning
-Train agents on archived games. Use match history to identify successful clue patterns and improve prompt construction.
-
-### RL Training
-Use match results to fine-tune agent prompts. Reward signals from win/loss, cards correctly identified, stalemate avoidance.
+- **Duet Mode** — cooperative variant with multiple guessers per team
 
 ---
 
