@@ -86,19 +86,16 @@ def get_api_key(provider: str) -> str:
 
 
 async def run_match_with_callbacks(match: Match, match_id: str):
-    """Run a match and handle completion."""
-    try:
-        # Send game start message
-        await manager.broadcast(
-            match_id,
-            {
-                "type": "game_start",
-                "match_id": match_id,
-                "started_at": datetime.now().isoformat(),
-            },
-        )
+    """Run a match and handle completion.
 
-        # Run the match
+    Note: the `game_start` broadcast is sent from Match's on_state_change
+    callback (set up in create_match), not from here. That way the board
+    words come from Match's *actual* initial state — see the docstring on
+    `logging_helpers.py` for the footgun this avoids.
+    """
+    try:
+        # Run the match. The game_start broadcast fires from on_state_change
+        # as soon as Match constructs its initial state.
         result = await match.run()
 
         # Store result
@@ -201,6 +198,36 @@ async def create_match(config: MatchConfig):
             )
 
         match.on_turn = on_turn_callback
+
+        # game_start broadcast fires from the first on_state_change call,
+        # which Match invokes with its real initial state before turn 1.
+        # Before this change, game_start was sent from run_match_with_callbacks
+        # with no board info at all, so the frontend had to wait for the
+        # first `turn` message just to learn the 25 words. We do NOT include
+        # assignments — that would leak the key to spectators. Clients fetch
+        # the key from the archive endpoint after the game ends.
+        game_start_sent = {"done": False}
+
+        async def on_state_change_callback(state):
+            if game_start_sent["done"]:
+                return
+            game_start_sent["done"] = True
+            await manager.broadcast(
+                match_id,
+                {
+                    "type": "game_start",
+                    "match_id": match_id,
+                    "started_at": datetime.now().isoformat(),
+                    "board": {
+                        "words": state.words,
+                        "starting_team": state.current_team.name,
+                        "red_remaining": state.remaining_for_team(Team.RED),
+                        "blue_remaining": state.remaining_for_team(Team.BLUE),
+                    },
+                },
+            )
+
+        match.on_state_change = on_state_change_callback
 
         # Store match
         running_matches[match_id] = match
