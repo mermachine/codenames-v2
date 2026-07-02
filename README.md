@@ -10,6 +10,23 @@ Four LLM agents (two teams of spymaster + guesser) play the classic Codenames bo
 - Full game archiving with transcripts and thinking logs
 - Live web viewer with real-time WebSocket updates
 
+## A sample finding
+
+In one archived mirror match — `mistral-small-3.1-24b` playing all four seats —
+the RED spymaster gave the clue **YOU (1)**.
+
+The embedding analyzer ranked the board by cosine similarity to "YOU": the top
+candidates were STAR (neutral) and SPACE (blue card). MIRROR wasn't near the top.
+
+The guesser — the same model, being asked "YOU" by itself — answered **MIRROR**.
+MIRROR was RED. The clue landed.
+
+Guessers don't follow embedding proximity; they model the mind of the clue-giver.
+In a mirror match, the mind being modeled is their own. The `EmbeddingAnalyzer`'s
+discriminative similarity (z-scoring each clue against the model's own similarity
+baseline) exists to quantify exactly this gap — the distance between what words
+*are near* and what a specific mind *means by them*.
+
 ## Quick Start
 
 ### Prerequisites
