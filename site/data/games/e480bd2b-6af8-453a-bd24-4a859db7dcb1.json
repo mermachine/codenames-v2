@@ -1,0 +1,2032 @@
+{
+ "match_id": "e480bd2b-6af8-453a-bd24-4a859db7dcb1",
+ "timestamp": "2026-04-03T01:42:32.978991",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "anthropic/claude-sonnet-4",
+  "RED_GUESS": "openai/gpt-5.4-mini",
+  "BLUE_SPY": "openai/gpt-5.4",
+  "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+ },
+ "initial_state": {
+  "words": [
+   "LAYER",
+   "CASTLE",
+   "ICE",
+   "WINDOW",
+   "STREAM",
+   "WALL",
+   "MIRROR",
+   "STORM",
+   "VOID",
+   "BASILISK",
+   "RIVER",
+   "GARDEN",
+   "FOREST",
+   "GLASS",
+   "BOW",
+   "CURRENT",
+   "COSMOS",
+   "ROOT",
+   "SPACE",
+   "PATH",
+   "DANCE",
+   "UNICORN",
+   "DIMENSION",
+   "WIRE",
+   "JOURNEY"
+  ],
+  "assignments": {
+   "LAYER": "NEUTRAL",
+   "CASTLE": "BLUE",
+   "ICE": "NEUTRAL",
+   "WINDOW": "NEUTRAL",
+   "STREAM": "BLUE",
+   "WALL": "NEUTRAL",
+   "MIRROR": "RED",
+   "STORM": "BLUE",
+   "VOID": "BLUE",
+   "BASILISK": "RED",
+   "RIVER": "RED",
+   "GARDEN": "BLUE",
+   "FOREST": "NEUTRAL",
+   "GLASS": "NEUTRAL",
+   "BOW": "NEUTRAL",
+   "CURRENT": "RED",
+   "COSMOS": "RED",
+   "ROOT": "BLUE",
+   "SPACE": "ASSASSIN",
+   "PATH": "RED",
+   "DANCE": "RED",
+   "UNICORN": "BLUE",
+   "DIMENSION": "RED",
+   "WIRE": "RED",
+   "JOURNEY": "BLUE"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "FLOW, 2",
+   "thinking": null,
+   "targets": [
+    "RIVER",
+    "CURRENT"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "RIVER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "STREAM",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "FANTASY, 2",
+   "thinking": null,
+   "targets": [
+    "UNICORN",
+    "CASTLE"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "UNICORN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "DIMENSION",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "REFLECTION, 2",
+   "thinking": null,
+   "targets": [
+    "MIRROR",
+    "GLASS"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MIRROR",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "GLASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "WEATHER, 2",
+   "thinking": null,
+   "targets": [
+    "STORM",
+    "VOID"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "STORM",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "ICE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ELECTRICITY, 2",
+   "thinking": null,
+   "targets": [
+    "CURRENT",
+    "WIRE"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WIRE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ROYAL, 2",
+   "thinking": null,
+   "targets": [
+    "CASTLE",
+    "GARDEN"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "CASTLE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "BASILISK",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MOVEMENT, 3",
+   "thinking": null,
+   "targets": [
+    "CURRENT",
+    "DANCE",
+    "PATH"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PATH",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DANCE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "JOURNEY",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "NATURE, 2",
+   "thinking": null,
+   "targets": [
+    "GARDEN",
+    "ROOT"
+   ]
+  }
+ ],
+ "result": {
+  "winner": null,
+  "final_revealed": {
+   "RIVER": "RED",
+   "STREAM": "BLUE",
+   "UNICORN": "BLUE",
+   "DIMENSION": "RED",
+   "MIRROR": "RED",
+   "GLASS": "NEUTRAL",
+   "STORM": "BLUE",
+   "ICE": "NEUTRAL",
+   "WIRE": "RED",
+   "CASTLE": "BLUE",
+   "BASILISK": "RED",
+   "PATH": "RED",
+   "DANCE": "RED",
+   "JOURNEY": "BLUE"
+  },
+  "interrupted": true,
+  "error": "RuntimeError: Agent anthropic/claude-haiku-4.5 failed after 3 attempts. Last error: Invalid action: STREAM"
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {
+  "0": {
+   "clue": "FLOW",
+   "count": 2,
+   "team": "RED",
+   "targets": [
+    "RIVER",
+    "CURRENT"
+   ],
+   "guesses": [
+    "RIVER",
+    "STREAM"
+   ],
+   "board_ranking": [
+    {
+     "word": "STREAM",
+     "similarity": 0.5648261014962528,
+     "rank": 1,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.47231735120879287,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.4359979223506288,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.4220449841804837,
+     "rank": 4,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.40079862093413754,
+     "rank": 5,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.3818535877154037,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.3782613753128138,
+     "rank": 7,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.3762089212890047,
+     "rank": 8,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.3711922626857664,
+     "rank": 9,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.3642636222686921,
+     "rank": 10,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.353328421759669,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.33834427597196937,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.33733782606450535,
+     "rank": 13,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.3342014763795331,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.33325541556138916,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.32690439279851374,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.32529062730027436,
+     "rank": 17,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.3022363283514177,
+     "rank": 18,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.28141797978484784,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.2786042330221088,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.2689655758374862,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.264651890651616,
+     "rank": 22,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.24567319419972236,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.22342611015074332,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2150044957318882,
+     "rank": 25,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.4541576367797108,
+   "target_avg_rank": 2.5,
+   "assassin_similarity": 0.40079862093413754,
+   "assassin_rank": 5,
+   "safety_gap": -0.128828179145624,
+   "tightness": -0.128828179145624,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "3": {
+   "clue": "FANTASY",
+   "count": 2,
+   "team": "BLUE",
+   "targets": [
+    "UNICORN",
+    "CASTLE"
+   ],
+   "guesses": [
+    "UNICORN",
+    "DIMENSION"
+   ],
+   "board_ranking": [
+    {
+     "word": "FOREST",
+     "similarity": 0.4333841762907253,
+     "rank": 1,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.4040759291554962,
+     "rank": 2,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.3945643108070088,
+     "rank": 3,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.38456081036856865,
+     "rank": 4,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.38345249608101745,
+     "rank": 5,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.3732146823174682,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.3652650164768968,
+     "rank": 7,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.35235310520910407,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.34665833956405845,
+     "rank": 9,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.33306875185862,
+     "rank": 10,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.32651679178973,
+     "rank": 11,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.3213624171333133,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.3169094490833088,
+     "rank": 13,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.3137995341859859,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.3111928938231599,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.30710627931318907,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.30458832734481545,
+     "rank": 17,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.30011113098814274,
+     "rank": 18,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.29117987821822483,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.2853373108472131,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2837785419937347,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.2802038113055473,
+     "rank": 22,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.25026000211677196,
+     "rank": 23,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.23444357850401135,
+     "rank": 24,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.22628856553715296,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.3753671343597773,
+   "target_avg_rank": 5.5,
+   "assassin_similarity": 0.38456081036856865,
+   "assassin_rank": 4,
+   "safety_gap": -0.0379024708045102,
+   "tightness": -0.08672583672666684,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "6": {
+   "clue": "REFLECTION",
+   "count": 2,
+   "team": "RED",
+   "targets": [
+    "MIRROR",
+    "GLASS"
+   ],
+   "guesses": [
+    "MIRROR",
+    "GLASS"
+   ],
+   "board_ranking": [
+    {
+     "word": "MIRROR",
+     "similarity": 0.588427332863361,
+     "rank": 1,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.4194933061156803,
+     "rank": 2,
+     "card_type": "NEUTRAL",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.41031753958039024,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.4022441398053958,
+     "rank": 4,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.3988493164947835,
+     "rank": 5,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.3961119599895529,
+     "rank": 6,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.39358717078875066,
+     "rank": 7,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.37701107625510405,
+     "rank": 8,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.3730413192525566,
+     "rank": 9,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.3671978393663352,
+     "rank": 10,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.34851040089326973,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.34684070485655283,
+     "rank": 12,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.34459676932864924,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.3402859270639803,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.3342092691970444,
+     "rank": 15,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.3297356405656164,
+     "rank": 16,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.3288187835612214,
+     "rank": 17,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.3195212316037242,
+     "rank": 18,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.3147721499910916,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.3076906150271716,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2833532634092218,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.2695001426210327,
+     "rank": 22,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.2684454810381746,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.26411019990847423,
+     "rank": 24,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.23084237094693688,
+     "rank": 25,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.5039603194895207,
+   "target_avg_rank": 1.5,
+   "assassin_similarity": 0.39358717078875066,
+   "assassin_rank": 7,
+   "safety_gap": 0.017249166310284503,
+   "tightness": 0.009175766535290064,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "9": {
+   "clue": "WEATHER",
+   "count": 2,
+   "team": "BLUE",
+   "targets": [
+    "STORM",
+    "VOID"
+   ],
+   "guesses": [
+    "STORM",
+    "ICE"
+   ],
+   "board_ranking": [
+    {
+     "word": "STORM",
+     "similarity": 0.536651862173026,
+     "rank": 1,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.4281930386837704,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.4251536101315817,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.4120650924872014,
+     "rank": 4,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.3864203586196036,
+     "rank": 5,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.38555090589824104,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.37441395248024817,
+     "rank": 7,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.36858941940749224,
+     "rank": 8,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.3657498002502022,
+     "rank": 9,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.35640828493669835,
+     "rank": 10,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.35494376269344796,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.34801689564088806,
+     "rank": 12,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.34620411998923767,
+     "rank": 13,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.3409472921317009,
+     "rank": 14,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.3342367365713539,
+     "rank": 15,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.3332808113362936,
+     "rank": 16,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.3273832385797045,
+     "rank": 17,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.3226561784763175,
+     "rank": 18,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.29975638912727665,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.2974564498058927,
+     "rank": 20,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.2917751356150489,
+     "rank": 21,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.2685080742814799,
+     "rank": 22,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2596686302420471,
+     "rank": 23,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.2575251643029847,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.2048376419919286,
+     "rank": 25,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.4182041256501513,
+   "target_avg_rank": 10.0,
+   "assassin_similarity": 0.3864203586196036,
+   "assassin_rank": 5,
+   "safety_gap": -0.12843664955649375,
+   "tightness": -0.12843664955649375,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "12": {
+   "clue": "ELECTRICITY",
+   "count": 2,
+   "team": "RED",
+   "targets": [
+    "CURRENT",
+    "WIRE"
+   ],
+   "guesses": [
+    "WIRE"
+   ],
+   "board_ranking": [
+    {
+     "word": "WIRE",
+     "similarity": 0.46274959679743677,
+     "rank": 1,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.37571971194728165,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.35045467781997963,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.3398525695055336,
+     "rank": 4,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.33729512431727593,
+     "rank": 5,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.3197825851280645,
+     "rank": 6,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.30905687717348235,
+     "rank": 7,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.3015277879556327,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.28866056037451243,
+     "rank": 9,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.2854982287883536,
+     "rank": 10,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.2775925986614002,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.27520255214424044,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.27054848267822573,
+     "rank": 13,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.26876301457186075,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.2605132622370455,
+     "rank": 15,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.2603466173271332,
+     "rank": 16,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.2572703010037283,
+     "rank": 17,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.2564390719186805,
+     "rank": 18,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.24207543436234027,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.23096649561806368,
+     "rank": 20,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.2146494275913718,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.2011165787162222,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.1991572945958071,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.19642926378578593,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.17994383377882753,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.4066021373087082,
+   "target_avg_rank": 2.0,
+   "assassin_similarity": 0.30905687717348235,
+   "assassin_rank": 7,
+   "safety_gap": 0.041397800646497285,
+   "tightness": -0.025265034127302022,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "15": {
+   "clue": "ROYAL",
+   "count": 2,
+   "team": "BLUE",
+   "targets": [
+    "CASTLE",
+    "GARDEN"
+   ],
+   "guesses": [
+    "CASTLE",
+    "BASILISK"
+   ],
+   "board_ranking": [
+    {
+     "word": "CASTLE",
+     "similarity": 0.459558101139527,
+     "rank": 1,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.4468219950166258,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.41908182497138374,
+     "rank": 3,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.4143889800462466,
+     "rank": 4,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.39440027374540537,
+     "rank": 5,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.3943362187121519,
+     "rank": 6,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.3739888004596246,
+     "rank": 7,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.3721073574704802,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.3612683787632298,
+     "rank": 9,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.3478469214160044,
+     "rank": 10,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.34181991225515307,
+     "rank": 11,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.33811011334768454,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.3343183486945807,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.33191418225928265,
+     "rank": 14,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.3318933523806324,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.32149461809834967,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.3166550821044404,
+     "rank": 17,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.30732523254816463,
+     "rank": 18,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.2998693104765652,
+     "rank": 19,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.29294277182670914,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2841054166159553,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.2820672544983024,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.2709441916078696,
+     "rank": 23,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.26613948683676275,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.2634974804233951,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.4158327293050036,
+   "target_avg_rank": 4.5,
+   "assassin_similarity": 0.3739888004596246,
+   "assassin_rank": 7,
+   "safety_gap": -0.0747146375461456,
+   "tightness": -0.0747146375461456,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "18": {
+   "clue": "MOVEMENT",
+   "count": 3,
+   "team": "RED",
+   "targets": [
+    "CURRENT",
+    "DANCE",
+    "PATH"
+   ],
+   "guesses": [
+    "PATH",
+    "DANCE",
+    "JOURNEY"
+   ],
+   "board_ranking": [
+    {
+     "word": "DANCE",
+     "similarity": 0.5424970047527019,
+     "rank": 1,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.45848694731893186,
+     "rank": 2,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.45746687029138533,
+     "rank": 3,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.4285147282600232,
+     "rank": 4,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.39314123665254674,
+     "rank": 5,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.3818410942811704,
+     "rank": 6,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.37958272965724543,
+     "rank": 7,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.37837348544596583,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.3683084985740577,
+     "rank": 9,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.3648841022944214,
+     "rank": 10,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.354002229838878,
+     "rank": 11,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.35297312572660106,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.35095249055063304,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOREST",
+     "similarity": 0.34891291813787695,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.33946077708387107,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.3392974668862838,
+     "rank": 16,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.32744967403416636,
+     "rank": 17,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.32081393832223365,
+     "rank": 18,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.30397914321138236,
+     "rank": 19,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.2885462472370112,
+     "rank": 20,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.2758111208506049,
+     "rank": 21,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.26622411189695394,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.2617526893377436,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.23125290024314724,
+     "rank": 24,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.21643885012375993,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.39077011848072823,
+   "target_avg_rank": 11.0,
+   "assassin_similarity": 0.45848694731893186,
+   "assassin_rank": 2,
+   "safety_gap": -0.18267582646832697,
+   "tightness": -0.18267582646832697,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "22": {
+   "clue": "NATURE",
+   "count": 2,
+   "team": "BLUE",
+   "targets": [
+    "GARDEN",
+    "ROOT"
+   ],
+   "guesses": [],
+   "board_ranking": [
+    {
+     "word": "FOREST",
+     "similarity": 0.44150506798296607,
+     "rank": 1,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GARDEN",
+     "similarity": 0.40416240286214494,
+     "rank": 2,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.40241479237011923,
+     "rank": 3,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "RIVER",
+     "similarity": 0.40028559940056163,
+     "rank": 4,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "COSMOS",
+     "similarity": 0.36856875857066834,
+     "rank": 5,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.36362708344335415,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.3569747303496722,
+     "rank": 7,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DIMENSION",
+     "similarity": 0.35019414789792475,
+     "rank": 8,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ROOT",
+     "similarity": 0.3343877842115004,
+     "rank": 9,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "LAYER",
+     "similarity": 0.3334942555344532,
+     "rank": 10,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.3333552854776752,
+     "rank": 11,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.33274541027764104,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GLASS",
+     "similarity": 0.32396065552752396,
+     "rank": 13,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.3206999720699883,
+     "rank": 14,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.31644497488867035,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PATH",
+     "similarity": 0.31508124007458255,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STORM",
+     "similarity": 0.30804099400409296,
+     "rank": 17,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "UNICORN",
+     "similarity": 0.28554031286876774,
+     "rank": 18,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.28178156025223766,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOW",
+     "similarity": 0.27989839786641585,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VOID",
+     "similarity": 0.27279820233960944,
+     "rank": 21,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.2627679183197359,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.25386169952133264,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ICE",
+     "similarity": 0.24878986225138078,
+     "rank": 24,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.24650131239434217,
+     "rank": 25,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.36927509353682264,
+   "target_avg_rank": 5.5,
+   "assassin_similarity": 0.40241479237011923,
+   "assassin_rank": 3,
+   "safety_gap": -0.06802700815861884,
+   "tightness": -0.10711728377146568,
+   "embedding_model": "openai/text-embedding-3-small"
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "match_id": "786fe78a-2071-4b6e-9be4-58f5cf3c852b",
+ "timestamp": "2026-04-03T01:38:35.576401",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "anthropic/claude-sonnet-4",
+  "RED_GUESS": "openai/gpt-5.4-mini",
+  "BLUE_SPY": "openai/gpt-5.4",
+  "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+ },
+ "initial_state": {
+  "words": [
+   "CRYSTAL",
+   "MIRROR",
+   "CASTLE",
+   "SUN",
+   "OCTOPUS",
+   "POOL",
+   "WALL",
+   "DELIGHT",
+   "BLOOM",
+   "CURRENT",
+   "VINE",
+   "DRAGON",
+   "STREAM",
+   "SEAHORSE",
+   "ARROW",
+   "BOOK",
+   "GALAXY",
+   "FIRE",
+   "SHADOW",
+   "MERMAID",
+   "RIVER",
+   "THREAD",
+   "MIND",
+   "PAGE",
+   "STAR"
+  ],
+  "assignments": {
+   "CRYSTAL": "NEUTRAL",
+   "MIRROR": "RED",
+   "CASTLE": "BLUE",
+   "SUN": "BLUE",
+   "OCTOPUS": "BLUE",
+   "POOL": "RED",
+   "WALL": "NEUTRAL",
+   "DELIGHT": "RED",
+   "BLOOM": "BLUE",
+   "CURRENT": "BLUE",
+   "VINE": "NEUTRAL",
+   "DRAGON": "NEUTRAL",
+   "STREAM": "RED",
+   "SEAHORSE": "NEUTRAL",
+   "ARROW": "NEUTRAL",
+   "BOOK": "RED",
+   "GALAXY": "RED",
+   "FIRE": "BLUE",
+   "SHADOW": "RED",
+   "MERMAID": "RED",
+   "RIVER": "ASSASSIN",
+   "THREAD": "NEUTRAL",
+   "MIND": "RED",
+   "PAGE": "BLUE",
+   "STAR": "BLUE"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "WATER, 4",
+   "thinking": null,
+   "targets": [
+    "POOL",
+    "STREAM",
+    "MERMAID",
+    "GALAXY"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "RIVER",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "BLUE",
+  "final_revealed": {
+   "RIVER": "ASSASSIN"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {
+  "0": {
+   "clue": "WATER",
+   "count": 4,
+   "team": "RED",
+   "targets": [
+    "POOL",
+    "STREAM",
+    "MERMAID",
+    "GALAXY"
+   ],
+   "guesses": [
+    "RIVER"
+   ],
+   "board_ranking": [
+    {
+     "word": "RIVER",
+     "similarity": 0.5348240612206767,
+     "rank": 1,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "POOL",
+     "similarity": 0.5219239711823671,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "FIRE",
+     "similarity": 0.5102663708983185,
+     "rank": 3,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.4900512154411251,
+     "rank": 4,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SUN",
+     "similarity": 0.4370398632252303,
+     "rank": 5,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIND",
+     "similarity": 0.4229980296147002,
+     "rank": 6,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "VINE",
+     "similarity": 0.42018453383158,
+     "rank": 7,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CRYSTAL",
+     "similarity": 0.40928055793778184,
+     "rank": 8,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "ARROW",
+     "similarity": 0.40412762694008114,
+     "rank": 9,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.3988314712141055,
+     "rank": 10,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DRAGON",
+     "similarity": 0.398084148659517,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SHADOW",
+     "similarity": 0.38297194207047186,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CURRENT",
+     "similarity": 0.37214133288014656,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BLOOM",
+     "similarity": 0.36650627297441857,
+     "rank": 14,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SEAHORSE",
+     "similarity": 0.3526270753905851,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MERMAID",
+     "similarity": 0.3505491557908971,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "CASTLE",
+     "similarity": 0.34616507924530177,
+     "rank": 17,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "DELIGHT",
+     "similarity": 0.3345165952915266,
+     "rank": 18,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PAGE",
+     "similarity": 0.33364397999749995,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STREAM",
+     "similarity": 0.3321733398991101,
+     "rank": 20,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "OCTOPUS",
+     "similarity": 0.3218760315217825,
+     "rank": 21,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GALAXY",
+     "similarity": 0.31167068013023774,
+     "rank": 22,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": false
+    },
+    {
+     "word": "BOOK",
+     "similarity": 0.30358514468742037,
+     "rank": 23,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "STAR",
+     "similarity": 0.2927296274788423,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "THREAD",
+     "similarity": 0.29103526882867675,
+     "rank": 25,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": 0.379079286750653,
+   "target_avg_rank": 15.0,
+   "assassin_similarity": 0.5348240612206767,
+   "assassin_rank": 1,
+   "safety_gap": -0.22315338109043897,
+   "tightness": -0.22315338109043897,
+   "embedding_model": "openai/text-embedding-3-small"
+  }
+ }
+}

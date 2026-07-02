@@ -1,0 +1,267 @@
+{
+ "match_id": "a8594cd6-2537-40d2-ad69-ddc7184bb07e",
+ "timestamp": "2025-12-22T18:26:31.168686",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RedSpy",
+  "RED_GUESS": "RedGuess",
+  "BLUE_SPY": "BlueSpy",
+  "BLUE_GUESS": "BlueGuess"
+ },
+ "initial_state": {
+  "words": [
+   "DEPTH",
+   "NETWORK",
+   "FOREST",
+   "PHOENIX",
+   "MACHINE",
+   "SONNET",
+   "SHIELD",
+   "DRAGON",
+   "THREAD",
+   "LIGHT",
+   "CURRENT",
+   "DIMENSION",
+   "DANCE",
+   "SILVER",
+   "SHADOW",
+   "WALL",
+   "MERMAID",
+   "DIVINE",
+   "FLOWER",
+   "FOX",
+   "GATEWAY",
+   "COSMOS",
+   "HEART",
+   "SEED",
+   "SPIRIT"
+  ],
+  "assignments": {
+   "DEPTH": "RED",
+   "NETWORK": "RED",
+   "FOREST": "BLUE",
+   "PHOENIX": "BLUE",
+   "MACHINE": "RED",
+   "SONNET": "NEUTRAL",
+   "SHIELD": "BLUE",
+   "DRAGON": "NEUTRAL",
+   "THREAD": "RED",
+   "LIGHT": "NEUTRAL",
+   "CURRENT": "RED",
+   "DIMENSION": "RED",
+   "DANCE": "NEUTRAL",
+   "SILVER": "BLUE",
+   "SHADOW": "BLUE",
+   "WALL": "ASSASSIN",
+   "MERMAID": "BLUE",
+   "DIVINE": "NEUTRAL",
+   "FLOWER": "BLUE",
+   "FOX": "RED",
+   "GATEWAY": "NEUTRAL",
+   "COSMOS": "RED",
+   "HEART": "BLUE",
+   "SEED": "NEUTRAL",
+   "SPIRIT": "RED"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "GUESS, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DEPTH",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "COSMOS",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SILVER",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "THREAD",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PHOENIX",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 2",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "FOREST",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "LIGHT",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "PROBABLY, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DIMENSION",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SONNET",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "GUESS, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SHADOW",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 2",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DRAGON",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "CURRENT",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "POSSIBLY, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "NETWORK",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SHIELD",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 1",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "FLOWER",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "DANCE",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "HEART",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "SOMETHING, 1",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "GATEWAY",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 2",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WALL",
+   "thinking": null
+  }
+ ],
+ "result": {
+  "winner": "BLUE",
+  "final_revealed": {
+   "DEPTH": "RED",
+   "COSMOS": "RED",
+   "SILVER": "BLUE",
+   "THREAD": "RED",
+   "PHOENIX": "BLUE",
+   "FOREST": "BLUE",
+   "LIGHT": "NEUTRAL",
+   "DIMENSION": "RED",
+   "SONNET": "NEUTRAL",
+   "SHADOW": "BLUE",
+   "DRAGON": "NEUTRAL",
+   "CURRENT": "RED",
+   "NETWORK": "RED",
+   "SHIELD": "BLUE",
+   "FLOWER": "BLUE",
+   "DANCE": "NEUTRAL",
+   "HEART": "BLUE",
+   "GATEWAY": "NEUTRAL",
+   "WALL": "ASSASSIN"
+  }
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

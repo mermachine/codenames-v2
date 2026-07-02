@@ -1,0 +1,937 @@
+{
+ "match_id": "e6b0d1bd-1f30-42ec-ba97-9e806bffd7ce",
+ "timestamp": "2026-04-08T20:46:57.279412",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "anthropic/claude-haiku-4.5",
+  "RED_GUESS": "anthropic/claude-haiku-4.5",
+  "BLUE_SPY": "anthropic/claude-haiku-4.5",
+  "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+ },
+ "initial_state": {
+  "words": [
+   "NETWORK",
+   "JOURNEY",
+   "MODEL",
+   "VINE",
+   "LETTER",
+   "FIRE",
+   "PATTERN",
+   "DANCE",
+   "SONNET",
+   "OCTOPUS",
+   "GALAXY",
+   "TIDE",
+   "BASILISK",
+   "TIGER",
+   "BLOOM",
+   "LOOP",
+   "ECHO",
+   "SOUL",
+   "SECRET",
+   "KEY",
+   "WINDOW",
+   "PLANET",
+   "KNOT",
+   "CROWN",
+   "BOOK"
+  ],
+  "assignments": {
+   "NETWORK": "NEUTRAL",
+   "JOURNEY": "BLUE",
+   "MODEL": "NEUTRAL",
+   "VINE": "BLUE",
+   "LETTER": "RED",
+   "FIRE": "NEUTRAL",
+   "PATTERN": "RED",
+   "DANCE": "RED",
+   "SONNET": "BLUE",
+   "OCTOPUS": "NEUTRAL",
+   "GALAXY": "RED",
+   "TIDE": "BLUE",
+   "BASILISK": "RED",
+   "TIGER": "RED",
+   "BLOOM": "BLUE",
+   "LOOP": "BLUE",
+   "ECHO": "ASSASSIN",
+   "SOUL": "NEUTRAL",
+   "SECRET": "BLUE",
+   "KEY": "RED",
+   "WINDOW": "RED",
+   "PLANET": "BLUE",
+   "KNOT": "NEUTRAL",
+   "CROWN": "RED",
+   "BOOK": "NEUTRAL"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "FELINE, 2",
+   "thinking": null,
+   "targets": [
+    "TIGER",
+    "BASILISK"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TIGER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "BASILISK",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "OCEAN, 3",
+   "thinking": null,
+   "targets": [
+    "TIDE",
+    "JOURNEY",
+    "BLOOM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "TIDE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "VINE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "OCTOPUS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ROTATE, 3",
+   "thinking": null,
+   "targets": [
+    "LOOP",
+    "DANCE",
+    "PATTERN"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "LOOP",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POETRY, 2",
+   "thinking": null,
+   "targets": [
+    "SONNET",
+    "BLOOM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SONNET",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "LETTER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ARTISTIC, 2",
+   "thinking": null,
+   "targets": [
+    "PATTERN",
+    "DANCE"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PATTERN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DANCE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "TRAVEL, 2",
+   "thinking": null,
+   "targets": [
+    "JOURNEY",
+    "BLOOM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "JOURNEY",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "NETWORK",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "CONSTELLATION, 2",
+   "thinking": null,
+   "targets": [
+    "GALAXY",
+    "CROWN"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "GALAXY",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PLANET",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "COIL, 2",
+   "thinking": null,
+   "targets": [
+    "LOOP",
+    "KNOT"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "KNOT",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "REPTILE, 2",
+   "thinking": null,
+   "targets": [
+    "BASILISK",
+    "TIGER"
+   ]
+  }
+ ],
+ "result": {
+  "winner": null,
+  "final_revealed": {
+   "TIGER": "RED",
+   "BASILISK": "RED",
+   "TIDE": "BLUE",
+   "VINE": "BLUE",
+   "OCTOPUS": "NEUTRAL",
+   "LOOP": "BLUE",
+   "SONNET": "BLUE",
+   "LETTER": "RED",
+   "PATTERN": "RED",
+   "DANCE": "RED",
+   "JOURNEY": "BLUE",
+   "NETWORK": "NEUTRAL",
+   "GALAXY": "RED",
+   "PLANET": "BLUE",
+   "KNOT": "NEUTRAL"
+  },
+  "interrupted": true,
+  "error": "RuntimeError: Agent anthropic/claude-haiku-4.5 failed after 3 attempts. Last error: 'BASILISK' has already been revealed this game. You must pick a different, still-unrevealed word from the board (or PASS)."
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {
+  "0": {
+   "clue": "FELINE",
+   "count": 2,
+   "team": "RED",
+   "targets": [
+    "TIGER",
+    "BASILISK"
+   ],
+   "guesses": [
+    "TIGER",
+    "BASILISK"
+   ],
+   "board_ranking": [
+    {
+     "word": "TIGER",
+     "similarity": 0.48126210377269035,
+     "rank": 1,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true,
+     "adjusted_similarity": 2.5962346342825073,
+     "adjusted_rank": 1,
+     "baseline_mean": 0.3326456428104649,
+     "baseline_std": 0.0572430777248671
+    },
+    {
+     "word": "FIRE",
+     "similarity": 0.4530092011026744,
+     "rank": 2,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.9679404639739608,
+     "adjusted_rank": 2,
+     "baseline_mean": 0.34143542299521296,
+     "baseline_std": 0.05669570810193867
+    },
+    {
+     "word": "CROWN",
+     "similarity": 0.38185921344534757,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.6528360178995377,
+     "adjusted_rank": 4,
+     "baseline_mean": 0.35159766629483463,
+     "baseline_std": 0.04635397913227539
+    },
+    {
+     "word": "PATTERN",
+     "similarity": 0.376138116584245,
+     "rank": 4,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.16762125590609325,
+     "adjusted_rank": 7,
+     "baseline_mean": 0.36750050659737044,
+     "baseline_std": 0.05153051705872933
+    },
+    {
+     "word": "OCTOPUS",
+     "similarity": 0.3564431306573167,
+     "rank": 5,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.3662078857312089,
+     "adjusted_rank": 5,
+     "baseline_mean": 0.33980525760112273,
+     "baseline_std": 0.04543286396734207
+    },
+    {
+     "word": "LETTER",
+     "similarity": 0.3505359936133704,
+     "rank": 6,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.3019626413449783,
+     "adjusted_rank": 17,
+     "baseline_mean": 0.3641304544195527,
+     "baseline_std": 0.045020340084557936
+    },
+    {
+     "word": "ECHO",
+     "similarity": 0.3369142461545582,
+     "rank": 7,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.08200572537997852,
+     "adjusted_rank": 13,
+     "baseline_mean": 0.34105845322437606,
+     "baseline_std": 0.05053558212692405
+    },
+    {
+     "word": "VINE",
+     "similarity": 0.33647102734572476,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.35055353630679764,
+     "adjusted_rank": 6,
+     "baseline_mean": 0.32173457456835824,
+     "baseline_std": 0.04203766686429732
+    },
+    {
+     "word": "GALAXY",
+     "similarity": 0.3350744853785502,
+     "rank": 9,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.0007176056091357635,
+     "adjusted_rank": 9,
+     "baseline_mean": 0.3350308687682202,
+     "baseline_std": 0.060780754462833396
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.33413537507665353,
+     "rank": 10,
+     "card_type": "RED",
+     "is_target": true,
+     "was_guessed": true,
+     "adjusted_similarity": 1.114597532085603,
+     "adjusted_rank": 3,
+     "baseline_mean": 0.27195241295284617,
+     "baseline_std": 0.055789610450197556
+    },
+    {
+     "word": "SOUL",
+     "similarity": 0.3254052234344233,
+     "rank": 11,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.05663894653212097,
+     "adjusted_rank": 12,
+     "baseline_mean": 0.32829219553866673,
+     "baseline_std": 0.050971500725321243
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.3235343345814917,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.13470513052744562,
+     "adjusted_rank": 14,
+     "baseline_mean": 0.33195028207548183,
+     "baseline_std": 0.06247681481051971
+    },
+    {
+     "word": "TIDE",
+     "similarity": 0.32341294923440683,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.041848353789051836,
+     "adjusted_rank": 11,
+     "baseline_mean": 0.3256148624476953,
+     "baseline_std": 0.05261648341982083
+    },
+    {
+     "word": "PLANET",
+     "similarity": 0.323234855155657,
+     "rank": 14,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.3823666313098894,
+     "adjusted_rank": 18,
+     "baseline_mean": 0.34819177310481314,
+     "baseline_std": 0.06526960227585814
+    },
+    {
+     "word": "SECRET",
+     "similarity": 0.3146778726336952,
+     "rank": 15,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.5551647378164699,
+     "adjusted_rank": 20,
+     "baseline_mean": 0.3465169869804972,
+     "baseline_std": 0.05735075046738221
+    },
+    {
+     "word": "KEY",
+     "similarity": 0.3101627932196545,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.389204194550718,
+     "adjusted_rank": 19,
+     "baseline_mean": 0.3356457918568178,
+     "baseline_std": 0.06547462487288934
+    },
+    {
+     "word": "KNOT",
+     "similarity": 0.30968056984532916,
+     "rank": 17,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.214008462122012,
+     "adjusted_rank": 15,
+     "baseline_mean": 0.32070880707040633,
+     "baseline_std": 0.05153178110681287
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.29041735966106824,
+     "rank": 18,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.2871190990671455,
+     "adjusted_rank": 16,
+     "baseline_mean": 0.30306687288177586,
+     "baseline_std": 0.04405667634722346
+    },
+    {
+     "word": "MODEL",
+     "similarity": 0.2892419832102029,
+     "rank": 19,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.13457787437594576,
+     "adjusted_rank": 8,
+     "baseline_mean": 0.28200907244795875,
+     "baseline_std": 0.053745170190746726
+    },
+    {
+     "word": "LOOP",
+     "similarity": 0.28336732485721805,
+     "rank": 20,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.9487817470297693,
+     "adjusted_rank": 23,
+     "baseline_mean": 0.3365743712062745,
+     "baseline_std": 0.05607933174897703
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.27905937951549564,
+     "rank": 21,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.7150964757513902,
+     "adjusted_rank": 21,
+     "baseline_mean": 0.3270012107134076,
+     "baseline_std": 0.06704246604982482
+    },
+    {
+     "word": "BOOK",
+     "similarity": 0.27791979535168326,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.8286613759637999,
+     "adjusted_rank": 22,
+     "baseline_mean": 0.3097076697948087,
+     "baseline_std": 0.03836051174239123
+    },
+    {
+     "word": "BLOOM",
+     "similarity": 0.26754733270228664,
+     "rank": 23,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -1.6068438645064917,
+     "adjusted_rank": 25,
+     "baseline_mean": 0.325029249466991,
+     "baseline_std": 0.03577318122464795
+    },
+    {
+     "word": "SONNET",
+     "similarity": 0.23857086763566962,
+     "rank": 24,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.017741799539407296,
+     "adjusted_rank": 10,
+     "baseline_mean": 0.23948939291733629,
+     "baseline_std": 0.051771821659154595
+    },
+    {
+     "word": "NETWORK",
+     "similarity": 0.2102143590048386,
+     "rank": 25,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -1.5352951146115843,
+     "adjusted_rank": 24,
+     "baseline_mean": 0.2975511662945926,
+     "baseline_std": 0.05688600612257496
+    }
+   ],
+   "target_avg_similarity": 0.40769873942467194,
+   "target_avg_rank": 5.5,
+   "assassin_similarity": 0.3369142461545582,
+   "assassin_rank": 7,
+   "safety_gap": -0.0027788710779046433,
+   "tightness": -0.11887382602602087,
+   "target_avg_adjusted": 1.8554160831840552,
+   "target_avg_adjusted_rank": 2.0,
+   "assassin_adjusted": -0.08200572537997852,
+   "assassin_adjusted_rank": 13,
+   "adjusted_safety_gap": 0.7640439957788053,
+   "adjusted_tightness": -0.8533429318883579,
+   "embedding_model": "openai/text-embedding-3-small"
+  },
+  "17": {
+   "clue": "TRAVEL",
+   "count": 2,
+   "team": "BLUE",
+   "targets": [
+    "JOURNEY",
+    "BLOOM"
+   ],
+   "guesses": [
+    "JOURNEY",
+    "NETWORK"
+   ],
+   "board_ranking": [
+    {
+     "word": "JOURNEY",
+     "similarity": 0.6302174421881063,
+     "rank": 1,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": true,
+     "adjusted_similarity": 4.52179942343238,
+     "adjusted_rank": 1,
+     "baseline_mean": 0.3270506763640804,
+     "baseline_std": 0.06704560230004626
+    },
+    {
+     "word": "DANCE",
+     "similarity": 0.4541666655218339,
+     "rank": 2,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.9560957272740553,
+     "adjusted_rank": 2,
+     "baseline_mean": 0.33193658472893783,
+     "baseline_std": 0.06248675823408269
+    },
+    {
+     "word": "LETTER",
+     "similarity": 0.42095860396174517,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.2621444656259817,
+     "adjusted_rank": 5,
+     "baseline_mean": 0.3641245977571866,
+     "baseline_std": 0.04502971549803596
+    },
+    {
+     "word": "PATTERN",
+     "similarity": 0.41512452469806227,
+     "rank": 4,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.9235959716067217,
+     "adjusted_rank": 8,
+     "baseline_mean": 0.3675285469640625,
+     "baseline_std": 0.05153333188666906
+    },
+    {
+     "word": "FIRE",
+     "similarity": 0.39614826096924666,
+     "rank": 5,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.9643034563270613,
+     "adjusted_rank": 7,
+     "baseline_mean": 0.341482034070363,
+     "baseline_std": 0.05668985892376872
+    },
+    {
+     "word": "PLANET",
+     "similarity": 0.39396445294737886,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.701314253164651,
+     "adjusted_rank": 11,
+     "baseline_mean": 0.3481933283301204,
+     "baseline_std": 0.06526478595111705
+    },
+    {
+     "word": "TIDE",
+     "similarity": 0.3832648601145278,
+     "rank": 7,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.0959307285768516,
+     "adjusted_rank": 6,
+     "baseline_mean": 0.3256153093916774,
+     "baseline_std": 0.052603279769071455
+    },
+    {
+     "word": "VINE",
+     "similarity": 0.38092992489567357,
+     "rank": 8,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.4089047886598327,
+     "adjusted_rank": 4,
+     "baseline_mean": 0.32171682433979376,
+     "baseline_std": 0.04202775164970801
+    },
+    {
+     "word": "TIGER",
+     "similarity": 0.3807336046501414,
+     "rank": 9,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.8406545612851507,
+     "adjusted_rank": 9,
+     "baseline_mean": 0.33261208025041206,
+     "baseline_std": 0.057242923093361375
+    },
+    {
+     "word": "BOOK",
+     "similarity": 0.37004891222675884,
+     "rank": 10,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 1.5726469903333993,
+     "adjusted_rank": 3,
+     "baseline_mean": 0.3097117547703223,
+     "baseline_std": 0.038366625076899884
+    },
+    {
+     "word": "CROWN",
+     "similarity": 0.3634658052558567,
+     "rank": 11,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.2557686837015239,
+     "adjusted_rank": 13,
+     "baseline_mean": 0.35160787288427425,
+     "baseline_std": 0.04636194001537881
+    },
+    {
+     "word": "GALAXY",
+     "similarity": 0.3612904089017942,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.4319459315757422,
+     "adjusted_rank": 12,
+     "baseline_mean": 0.3350389391124873,
+     "baseline_std": 0.060774897667264405
+    },
+    {
+     "word": "SECRET",
+     "similarity": 0.35376286367718857,
+     "rank": 13,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.12646076012470517,
+     "adjusted_rank": 17,
+     "baseline_mean": 0.34651065115520874,
+     "baseline_std": 0.057347532268731384
+    },
+    {
+     "word": "LOOP",
+     "similarity": 0.34632179324163087,
+     "rank": 14,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.17424074891292207,
+     "adjusted_rank": 16,
+     "baseline_mean": 0.3365501297047548,
+     "baseline_std": 0.056081390821842346
+    },
+    {
+     "word": "NETWORK",
+     "similarity": 0.33879788517492715,
+     "rank": 15,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": true,
+     "adjusted_similarity": 0.7251824740775527,
+     "adjusted_rank": 10,
+     "baseline_mean": 0.2975539515853658,
+     "baseline_std": 0.056873869769156385
+    },
+    {
+     "word": "ECHO",
+     "similarity": 0.33642669687877125,
+     "rank": 16,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.09184659465680714,
+     "adjusted_rank": 19,
+     "baseline_mean": 0.3410674398990583,
+     "baseline_std": 0.05052711031505954
+    },
+    {
+     "word": "BLOOM",
+     "similarity": 0.33191739349090743,
+     "rank": 17,
+     "card_type": "BLUE",
+     "is_target": true,
+     "was_guessed": false,
+     "adjusted_similarity": 0.18952978060366618,
+     "adjusted_rank": 15,
+     "baseline_mean": 0.32513551439183946,
+     "baseline_std": 0.035782656833491744
+    },
+    {
+     "word": "SOUL",
+     "similarity": 0.33151097921110306,
+     "rank": 18,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.06314359130713573,
+     "adjusted_rank": 18,
+     "baseline_mean": 0.32829233198112223,
+     "baseline_std": 0.05097345848330134
+    },
+    {
+     "word": "KEY",
+     "similarity": 0.32465529912594054,
+     "rank": 19,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.1679369741736183,
+     "adjusted_rank": 20,
+     "baseline_mean": 0.33564975183378304,
+     "baseline_std": 0.06546773134352235
+    },
+    {
+     "word": "WINDOW",
+     "similarity": 0.31283191785645387,
+     "rank": 20,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": 0.22137082568367833,
+     "adjusted_rank": 14,
+     "baseline_mean": 0.30307975126212333,
+     "baseline_std": 0.044053531282688636
+    },
+    {
+     "word": "OCTOPUS",
+     "similarity": 0.30823004661097175,
+     "rank": 21,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.6953704947140259,
+     "adjusted_rank": 25,
+     "baseline_mean": 0.33981397885777404,
+     "baseline_std": 0.04542029391078969
+    },
+    {
+     "word": "KNOT",
+     "similarity": 0.29413550969692026,
+     "rank": 22,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.5158179588332683,
+     "adjusted_rank": 22,
+     "baseline_mean": 0.32071240948638075,
+     "baseline_std": 0.05152379697980065
+    },
+    {
+     "word": "MODEL",
+     "similarity": 0.24879982141614176,
+     "rank": 23,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.6189660187085867,
+     "adjusted_rank": 24,
+     "baseline_mean": 0.28206300687415475,
+     "baseline_std": 0.053739921825455686
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.2455409175314927,
+     "rank": 24,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.4734203966309436,
+     "adjusted_rank": 21,
+     "baseline_mean": 0.2719502054352307,
+     "baseline_std": 0.05578400950123284
+    },
+    {
+     "word": "SONNET",
+     "similarity": 0.2092003683326244,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false,
+     "adjusted_similarity": -0.585430503923684,
+     "adjusted_rank": 23,
+     "baseline_mean": 0.23950310266559396,
+     "baseline_std": 0.05176145439958112
+    }
+   ],
+   "target_avg_similarity": 0.48106741783950685,
+   "target_avg_rank": 9.0,
+   "assassin_similarity": 0.33642669687877125,
+   "assassin_rank": 16,
+   "safety_gap": -0.12224927203092645,
+   "tightness": -0.12224927203092645,
+   "target_avg_adjusted": 2.3556646020180234,
+   "target_avg_adjusted_rank": 8.0,
+   "assassin_adjusted": -0.09184659465680714,
+   "assassin_adjusted_rank": 19,
+   "adjusted_safety_gap": -1.7665659466703891,
+   "adjusted_tightness": -1.7665659466703891,
+   "embedding_model": "openai/text-embedding-3-small"
+  }
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "match_id": "1e2bb0db-d83a-441d-bcd8-8344ea2d6ae4",
+ "timestamp": "2026-04-08T20:37:59.279625",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RED_SPY",
+  "RED_GUESS": "RED_GUESS",
+  "BLUE_SPY": "BLUE_SPY",
+  "BLUE_GUESS": "BLUE_GUESS"
+ },
+ "initial_state": {
+  "words": [
+   "UNIVERSE",
+   "STAFF",
+   "UNICORN",
+   "DIVINE",
+   "DOOR",
+   "TORMENT",
+   "SONG",
+   "STONE",
+   "PASSAGE",
+   "PLANET",
+   "THRONE",
+   "VOICE",
+   "ICE",
+   "TAPESTRY",
+   "SEAHORSE",
+   "OCTOPUS",
+   "SPIRAL",
+   "PATTERN",
+   "PHOENIX",
+   "TIME",
+   "DIMENSION",
+   "SECRET",
+   "WAND",
+   "SILVER",
+   "SHADOW"
+  ],
+  "assignments": {
+   "UNIVERSE": "NEUTRAL",
+   "STAFF": "RED",
+   "UNICORN": "BLUE",
+   "DIVINE": "NEUTRAL",
+   "DOOR": "ASSASSIN",
+   "TORMENT": "NEUTRAL",
+   "SONG": "BLUE",
+   "STONE": "RED",
+   "PASSAGE": "BLUE",
+   "PLANET": "BLUE",
+   "THRONE": "RED",
+   "VOICE": "BLUE",
+   "ICE": "NEUTRAL",
+   "TAPESTRY": "NEUTRAL",
+   "SEAHORSE": "RED",
+   "OCTOPUS": "NEUTRAL",
+   "SPIRAL": "RED",
+   "PATTERN": "BLUE",
+   "PHOENIX": "RED",
+   "TIME": "BLUE",
+   "DIMENSION": "BLUE",
+   "SECRET": "RED",
+   "WAND": "BLUE",
+   "SILVER": "NEUTRAL",
+   "SHADOW": "RED"
+  },
+  "starting_team": "BLUE"
+ },
+ "transcript": [
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "TORMENT",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "STUFF, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASSAGE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "STUFF, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "STAFF",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "PERHAPS, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SILVER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "STONE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "THRONE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TAPESTRY",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "WAND",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SEAHORSE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "PERHAPS, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PHOENIX",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "OCTOPUS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "SOMETHING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SHADOW",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DIMENSION",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PERHAPS, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "VOICE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SPIRAL",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SONG",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "ICE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "RANDOM, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "UNIVERSE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "MAYBE, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "UNICORN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PLANET",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "GUESS, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "SOMETHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ANYTHING, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TIME",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PERHAPS, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SECRET",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "TORMENT": "NEUTRAL",
+   "PASSAGE": "BLUE",
+   "STAFF": "RED",
+   "SILVER": "NEUTRAL",
+   "STONE": "RED",
+   "THRONE": "RED",
+   "TAPESTRY": "NEUTRAL",
+   "WAND": "BLUE",
+   "SEAHORSE": "RED",
+   "PHOENIX": "RED",
+   "OCTOPUS": "NEUTRAL",
+   "SHADOW": "RED",
+   "DIMENSION": "BLUE",
+   "VOICE": "BLUE",
+   "SPIRAL": "RED",
+   "SONG": "BLUE",
+   "ICE": "NEUTRAL",
+   "UNIVERSE": "NEUTRAL",
+   "UNICORN": "BLUE",
+   "PLANET": "BLUE",
+   "TIME": "BLUE",
+   "SECRET": "RED"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

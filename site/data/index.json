@@ -1,0 +1,362 @@
+{
+ "generated_at": "2026-07-02T19:13:29+00:00",
+ "featured": "9624c3cf-636f-4630-a863-50de18516a2a",
+ "games": [
+  {
+   "match_id": "e6b0d1bd-1f30-42ec-ba97-9e806bffd7ce",
+   "timestamp": "2026-04-08T20:46:57.279412",
+   "agents": {
+    "RED_SPY": "anthropic/claude-haiku-4.5",
+    "RED_GUESS": "anthropic/claude-haiku-4.5",
+    "BLUE_SPY": "anthropic/claude-haiku-4.5",
+    "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+   },
+   "winner": null,
+   "interrupted": true,
+   "turns": 26,
+   "clues": 9,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": [
+    0,
+    17
+   ]
+  },
+  {
+   "match_id": "1e2bb0db-d83a-441d-bcd8-8344ea2d6ae4",
+   "timestamp": "2026-04-08T20:37:59.279625",
+   "agents": {
+    "RED_SPY": "RED_SPY",
+    "RED_GUESS": "RED_GUESS",
+    "BLUE_SPY": "BLUE_SPY",
+    "BLUE_GUESS": "BLUE_GUESS"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 48,
+   "clues": 21,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "fab1ed73-ffec-44ab-9bab-821a7b9457f4",
+   "timestamp": "2026-04-08T20:36:54.399466",
+   "agents": {
+    "RED_SPY": "RED_SPY",
+    "RED_GUESS": "RED_GUESS",
+    "BLUE_SPY": "BLUE_SPY",
+    "BLUE_GUESS": "BLUE_GUESS"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 22,
+   "clues": 7,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "73536e3b-85b9-46fc-8194-0d7bbb20d76a",
+   "timestamp": "2026-04-08T20:34:41.534909",
+   "agents": {
+    "RED_SPY": "RED_SPY",
+    "RED_GUESS": "RED_GUESS",
+    "BLUE_SPY": "BLUE_SPY",
+    "BLUE_GUESS": "BLUE_GUESS"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 42,
+   "clues": 17,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "ca8ca011-3ac8-4dc2-848b-d190df073f17",
+   "timestamp": "2026-04-08T20:33:48.962290",
+   "agents": {
+    "RED_SPY": "RED_SPY",
+    "RED_GUESS": "RED_GUESS",
+    "BLUE_SPY": "BLUE_SPY",
+    "BLUE_GUESS": "BLUE_GUESS"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 2,
+   "clues": 1,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "68263c6d-8604-448a-841e-e13c40a69667",
+   "timestamp": "2026-04-08T20:13:33.386298",
+   "agents": {
+    "RED_SPY": "Red Spy (Haiku)",
+    "RED_GUESS": "Red Guess (Haiku)",
+    "BLUE_SPY": "Blue Spy (Mistral)",
+    "BLUE_GUESS": "Blue Guess (Mistral)"
+   },
+   "winner": null,
+   "interrupted": true,
+   "turns": 2,
+   "clues": 1,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "bc82aeb3-5f92-4d1f-9f26-e2c24b7e4d1d",
+   "timestamp": "2026-04-08T20:06:00.802884",
+   "agents": {
+    "RED_SPY": "Red Spy (Haiku)",
+    "RED_GUESS": "Red Guess (Haiku)",
+    "BLUE_SPY": "Blue Spy (Mistral)",
+    "BLUE_GUESS": "Blue Guess (Mistral)"
+   },
+   "winner": null,
+   "interrupted": true,
+   "turns": 2,
+   "clues": 1,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "a7c99a1c-832b-4081-b021-d11bf0b06906",
+   "timestamp": "2026-04-08T19:46:26.840072",
+   "agents": {
+    "RED_SPY": "Red Spy (Haiku)",
+    "RED_GUESS": "Red Guess (Haiku)",
+    "BLUE_SPY": "Blue Spy (Mistral)",
+    "BLUE_GUESS": "Blue Guess (Mistral)"
+   },
+   "winner": null,
+   "interrupted": true,
+   "turns": 12,
+   "clues": 4,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "9624c3cf-636f-4630-a863-50de18516a2a",
+   "timestamp": "2026-04-08T02:45:20.869983",
+   "agents": {
+    "RED_SPY": "Red Spy (Haiku)",
+    "RED_GUESS": "Red Guess (Haiku)",
+    "BLUE_SPY": "Blue Spy (Mistral)",
+    "BLUE_GUESS": "Blue Guess (Mistral)"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 21,
+   "clues": 8,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "e480bd2b-6af8-453a-bd24-4a859db7dcb1",
+   "timestamp": "2026-04-03T01:42:32.978991",
+   "agents": {
+    "RED_SPY": "anthropic/claude-sonnet-4",
+    "RED_GUESS": "openai/gpt-5.4-mini",
+    "BLUE_SPY": "openai/gpt-5.4",
+    "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+   },
+   "winner": null,
+   "interrupted": true,
+   "turns": 23,
+   "clues": 8,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    22
+   ]
+  },
+  {
+   "match_id": "786fe78a-2071-4b6e-9be4-58f5cf3c852b",
+   "timestamp": "2026-04-03T01:38:35.576401",
+   "agents": {
+    "RED_SPY": "anthropic/claude-sonnet-4",
+    "RED_GUESS": "openai/gpt-5.4-mini",
+    "BLUE_SPY": "openai/gpt-5.4",
+    "BLUE_GUESS": "anthropic/claude-haiku-4.5"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 2,
+   "clues": 1,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": [
+    0
+   ]
+  },
+  {
+   "match_id": "1fe9ca26-d689-45d4-b637-7ce35d602256",
+   "timestamp": "2026-03-31T23:53:29.875549",
+   "agents": {
+    "RED_SPY": "RED_SPY",
+    "RED_GUESS": "RED_GUESS",
+    "BLUE_SPY": "BLUE_SPY",
+    "BLUE_GUESS": "BLUE_GUESS"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 41,
+   "clues": 17,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "b4c7c1b1-b70e-4a0d-b3c1-f98befc5f0b8",
+   "timestamp": "2026-02-15T19:17:34.303653",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 10,
+   "clues": 5,
+   "starting_team": "BLUE",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "32124223-405a-4a46-b866-875f4bc8f33d",
+   "timestamp": "2025-12-26T17:44:08.941965",
+   "agents": {
+    "RED_SPY": "Red Spy (mistral-small-3.1-24b-instruct)",
+    "RED_GUESS": "Red Guess (mistral-small-3.1-24b-instruct)",
+    "BLUE_SPY": "Blue Spy (mistral-small-3.1-24b-instruct)",
+    "BLUE_GUESS": "Blue Guess (mistral-small-3.1-24b-instruct)"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 2,
+   "clues": 1,
+   "starting_team": "BLUE",
+   "has_thinking": true,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "3f7f8ed2-1408-4a09-9d3d-79afdcc98390",
+   "timestamp": "2025-12-26T17:22:18.735321",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 40,
+   "clues": 18,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "e87e62a8-e964-4f5f-b708-e1ca90737987",
+   "timestamp": "2025-12-22T19:38:10.074887",
+   "agents": {
+    "RED_SPY": "Red Spy (mistral-small-3.1-24b-instruct)",
+    "RED_GUESS": "Red Guess (mistral-small-3.1-24b-instruct)",
+    "BLUE_SPY": "Blue Spy (mistral-small-3.1-24b-instruct)",
+    "BLUE_GUESS": "Blue Guess (mistral-small-3.1-24b-instruct)"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 49,
+   "clues": 21,
+   "starting_team": "BLUE",
+   "has_thinking": true,
+   "analyses_turns": [
+    18
+   ]
+  },
+  {
+   "match_id": "69abbbca-7a98-4667-bac8-274fec1d2ae1",
+   "timestamp": "2025-12-22T18:26:46.148224",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 52,
+   "clues": 24,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "6cd59cd0-f7ff-4d1b-8ad6-e7a8b38b73e7",
+   "timestamp": "2025-12-22T18:26:45.271087",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 56,
+   "clues": 26,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "90b601f2-a638-406b-b2b1-d27c71c0a0ef",
+   "timestamp": "2025-12-22T18:26:44.385443",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "RED",
+   "interrupted": false,
+   "turns": 59,
+   "clues": 26,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  },
+  {
+   "match_id": "a8594cd6-2537-40d2-ad69-ddc7184bb07e",
+   "timestamp": "2025-12-22T18:26:31.168686",
+   "agents": {
+    "RED_SPY": "RedSpy",
+    "RED_GUESS": "RedGuess",
+    "BLUE_SPY": "BlueSpy",
+    "BLUE_GUESS": "BlueGuess"
+   },
+   "winner": "BLUE",
+   "interrupted": false,
+   "turns": 34,
+   "clues": 13,
+   "starting_team": "RED",
+   "has_thinking": false,
+   "analyses_turns": []
+  }
+ ]
+}

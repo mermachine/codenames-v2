@@ -1,0 +1,305 @@
+{
+ "match_id": "1fe9ca26-d689-45d4-b637-7ce35d602256",
+ "timestamp": "2026-03-31T23:53:29.875549",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RED_SPY",
+  "RED_GUESS": "RED_GUESS",
+  "BLUE_SPY": "BLUE_SPY",
+  "BLUE_GUESS": "BLUE_GUESS"
+ },
+ "initial_state": {
+  "words": [
+   "WEAVE",
+   "SIGNAL",
+   "ARROW",
+   "BOW",
+   "MERMAID",
+   "TAPESTRY",
+   "BOOK",
+   "POOL",
+   "TOKEN",
+   "SWORD",
+   "MODEL",
+   "GOLD",
+   "VECTOR",
+   "STAFF",
+   "SUN",
+   "NETWORK",
+   "CLOUD",
+   "WINDOW",
+   "CROWN",
+   "CRYSTAL",
+   "STORM",
+   "MIND",
+   "TIME",
+   "SILVER",
+   "GARDEN"
+  ],
+  "assignments": {
+   "WEAVE": "NEUTRAL",
+   "SIGNAL": "BLUE",
+   "ARROW": "RED",
+   "BOW": "RED",
+   "MERMAID": "BLUE",
+   "TAPESTRY": "BLUE",
+   "BOOK": "RED",
+   "POOL": "RED",
+   "TOKEN": "NEUTRAL",
+   "SWORD": "BLUE",
+   "MODEL": "BLUE",
+   "GOLD": "BLUE",
+   "VECTOR": "RED",
+   "STAFF": "NEUTRAL",
+   "SUN": "NEUTRAL",
+   "NETWORK": "NEUTRAL",
+   "CLOUD": "BLUE",
+   "WINDOW": "BLUE",
+   "CROWN": "RED",
+   "CRYSTAL": "RED",
+   "STORM": "NEUTRAL",
+   "MIND": "RED",
+   "TIME": "NEUTRAL",
+   "SILVER": "ASSASSIN",
+   "GARDEN": "RED"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "RANDOM, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "WINDOW",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "TIME",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WEAVE",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 1",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "MODEL",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "RANDOM, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "BOW",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MIND",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TAPESTRY",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "GUESS, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "ARROW",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "NETWORK",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "STUFF, 1",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SWORD",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SUN",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "GUESS, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "GOLD",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "THING, 2",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "SOMETHING, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "CRYSTAL",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "VECTOR",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "RANDOM, 2",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "STORM",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "GUESS, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TOKEN",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "SOMETHING, 2",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "STAFF",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "RANDOM, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "THING, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "MERMAID",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "POOL",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 3",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SILVER",
+   "thinking": null
+  }
+ ],
+ "result": {
+  "winner": "BLUE",
+  "final_revealed": {
+   "WINDOW": "BLUE",
+   "TIME": "NEUTRAL",
+   "WEAVE": "NEUTRAL",
+   "MODEL": "BLUE",
+   "BOW": "RED",
+   "MIND": "RED",
+   "TAPESTRY": "BLUE",
+   "ARROW": "RED",
+   "NETWORK": "NEUTRAL",
+   "SWORD": "BLUE",
+   "SUN": "NEUTRAL",
+   "GOLD": "BLUE",
+   "CRYSTAL": "RED",
+   "VECTOR": "RED",
+   "STORM": "NEUTRAL",
+   "TOKEN": "NEUTRAL",
+   "STAFF": "NEUTRAL",
+   "MERMAID": "BLUE",
+   "POOL": "RED",
+   "SILVER": "ASSASSIN"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

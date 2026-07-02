@@ -1,0 +1,243 @@
+{
+ "match_id": "9624c3cf-636f-4630-a863-50de18516a2a",
+ "timestamp": "2026-04-08T02:45:20.869983",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "Red Spy (Haiku)",
+  "RED_GUESS": "Red Guess (Haiku)",
+  "BLUE_SPY": "Blue Spy (Mistral)",
+  "BLUE_GUESS": "Blue Guess (Mistral)"
+ },
+ "initial_state": {
+  "words": [
+   "STREAM",
+   "OCEAN",
+   "VOID",
+   "MACHINE",
+   "BOOK",
+   "DELIGHT",
+   "WOLF",
+   "PORTAL",
+   "WIRE",
+   "TIDE",
+   "BLOOM",
+   "WALL",
+   "BOW",
+   "SUN",
+   "PHOENIX",
+   "METAL",
+   "TOWER",
+   "THREAD",
+   "BRIDGE",
+   "FIRE",
+   "OCTOPUS",
+   "UNICORN",
+   "UNIVERSE",
+   "FOX",
+   "JOURNEY"
+  ],
+  "assignments": {
+   "STREAM": "BLUE",
+   "OCEAN": "BLUE",
+   "VOID": "BLUE",
+   "MACHINE": "NEUTRAL",
+   "BOOK": "BLUE",
+   "DELIGHT": "NEUTRAL",
+   "WOLF": "NEUTRAL",
+   "PORTAL": "RED",
+   "WIRE": "BLUE",
+   "TIDE": "RED",
+   "BLOOM": "RED",
+   "WALL": "BLUE",
+   "BOW": "RED",
+   "SUN": "ASSASSIN",
+   "PHOENIX": "BLUE",
+   "METAL": "NEUTRAL",
+   "TOWER": "RED",
+   "THREAD": "RED",
+   "BRIDGE": "NEUTRAL",
+   "FIRE": "RED",
+   "OCTOPUS": "NEUTRAL",
+   "UNICORN": "NEUTRAL",
+   "UNIVERSE": "RED",
+   "FOX": "BLUE",
+   "JOURNEY": "RED"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "ARROW, 2",
+   "thinking": null,
+   "targets": [
+    "BOW",
+    "THREAD"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "BOW",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "THREAD",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WIRE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "COSMOS, 3",
+   "thinking": null,
+   "targets": [
+    "VOID",
+    "UNIVERSE",
+    "STREAM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "UNIVERSE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "BLAZE, 2",
+   "thinking": null,
+   "targets": [
+    "FIRE",
+    "BLOOM"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "FIRE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PHOENIX",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "AQUA, 3",
+   "thinking": null,
+   "targets": [
+    "OCEAN",
+    "TIDE",
+    "STREAM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "OCEAN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "TIDE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "WATERWAY, 2",
+   "thinking": null,
+   "targets": [
+    "PORTAL",
+    "JOURNEY"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "STREAM",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "RIVER, 1",
+   "thinking": null,
+   "targets": [
+    "STREAM"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "OCTOPUS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "STRUCTURE, 2",
+   "thinking": null,
+   "targets": [
+    "PORTAL",
+    "TOWER"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TOWER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "BRIDGE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "LUMINOUS, 1",
+   "thinking": null,
+   "targets": [
+    "PHOENIX"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SUN",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "BOW": "RED",
+   "THREAD": "RED",
+   "WIRE": "BLUE",
+   "UNIVERSE": "RED",
+   "FIRE": "RED",
+   "PHOENIX": "BLUE",
+   "OCEAN": "BLUE",
+   "TIDE": "RED",
+   "STREAM": "BLUE",
+   "OCTOPUS": "NEUTRAL",
+   "TOWER": "RED",
+   "BRIDGE": "NEUTRAL",
+   "SUN": "ASSASSIN"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

@@ -1,0 +1,558 @@
+{
+ "match_id": "e87e62a8-e964-4f5f-b708-e1ca90737987",
+ "timestamp": "2025-12-22T19:38:10.074887",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "Red Spy (mistral-small-3.1-24b-instruct)",
+  "RED_GUESS": "Red Guess (mistral-small-3.1-24b-instruct)",
+  "BLUE_SPY": "Blue Spy (mistral-small-3.1-24b-instruct)",
+  "BLUE_GUESS": "Blue Guess (mistral-small-3.1-24b-instruct)"
+ },
+ "initial_state": {
+  "words": [
+   "TOWER",
+   "MATRIX",
+   "JOURNEY",
+   "THORN",
+   "WIRE",
+   "BASILISK",
+   "BRIDGE",
+   "WEAVE",
+   "WALL",
+   "SPACE",
+   "MACHINE",
+   "NETWORK",
+   "THRONE",
+   "RAVEN",
+   "PLANET",
+   "GATEWAY",
+   "FOX",
+   "PATTERN",
+   "THREAD",
+   "PAGE",
+   "CIPHER",
+   "STAR",
+   "BOOK",
+   "MIRROR",
+   "CASCADE"
+  ],
+  "assignments": {
+   "TOWER": "NEUTRAL",
+   "MATRIX": "BLUE",
+   "JOURNEY": "RED",
+   "THORN": "BLUE",
+   "WIRE": "NEUTRAL",
+   "BASILISK": "BLUE",
+   "BRIDGE": "BLUE",
+   "WEAVE": "NEUTRAL",
+   "WALL": "BLUE",
+   "SPACE": "BLUE",
+   "MACHINE": "NEUTRAL",
+   "NETWORK": "RED",
+   "THRONE": "BLUE",
+   "RAVEN": "ASSASSIN",
+   "PLANET": "NEUTRAL",
+   "GATEWAY": "RED",
+   "FOX": "RED",
+   "PATTERN": "BLUE",
+   "THREAD": "RED",
+   "PAGE": "RED",
+   "CIPHER": "RED",
+   "STAR": "NEUTRAL",
+   "BOOK": "BLUE",
+   "MIRROR": "RED",
+   "CASCADE": "NEUTRAL"
+  },
+  "starting_team": "BLUE"
+ },
+ "transcript": [
+  {
+   "role": "BLUE_SPY",
+   "content": "FORM, 7",
+   "thinking": "I need to give a clue that relates to as many of the BLUE words as possible without risking the RED words or the ASSASSIN. The BLUE words are: MATRIX, THORN, BASILISK, BRIDGE, WALL, SPACE, THRONE, PATTERN, BOOK.\n\nThe word \"STRUCTURE\" could work well because it relates to MATRIX, BRIDGE, WALL, and THRONE. However, it does not relate to SPACE, which is a crucial BLUE word.\n\nThe word \"DESIGN\" could work well because it relates to MATRIX, PATTERN, and BOOK. However, it does not relate to BRIDGE, SPACE, and THRONE.\n\nA more suitable word might be \"FORM\" because it relates to a lot of BLUE words in a more abstract way. MATRIX, THORN, WALL, SPACE, THRONE, PATTERN, and BOOK can all be considered forms in some context."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PATTERN",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "THREAD",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "WRITE, 4",
+   "thinking": "I need to give a clue that helps my team find their words without revealing the assassin or the opponent's words. The blue team guessed PATTERN and THREAD. PATTERN is a blue card, so I should avoid that. THREAD is red though, so it's okay but I should avoid giving a clue that would lead to guessing THREAD."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MACHINE",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "KING, 5",
+   "thinking": "Your team has 8 words remaining, and you have revealed PATTERN. You need to avoid THREAD (red word), THORN, BASILISK, BRIDGE, WALL, SPACE, THRONE, BOOK, MATRIX, and RAVEN (assassin).\nYour team should guess: THORN, BASILISK, BRIDGE, WALL, SPACE, THRONE, BOOK and MATRIX.\nThe opposing team has 7 words remaining, and they have revealed MACHINE.\nThe opposing team should guess: JOURNEY, NETWORK, GATEWAY, FOX, PAGE, CIPHER, MIROR."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "THRONE",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PAGE",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "WRITE, 4",
+   "thinking": "My team needs to make up some ground. The words on the board that relate to \"write\" are CIPHER, NETWORK, GATEWAY, and PAGE. I will go with \"WRITE\" because it is a direct clue that should be easy for my team to pick up on. I will say \"WRITE, 4\" to indicate that four of the words on the board are related to writing."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "CIPHER",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "BOOK",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "SHARP, 2",
+   "thinking": "There are five blue cards remaining: MATRIX, THORN, BASILISK, BRIDGE, WALL. I need to give a clue that relates to at least one of these words without relating to any red words or the assassin."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "FORFEIT, 0",
+   "thinking": "My team needs to make up some ground. The words on the board that relate to \"write\" are CIPHER, NETWORK, GATEWAY, and PAGE. I will go with \"WRITE\" because it is a direct clue that should be easy for my team to pick up on. I will say \"WRITE, 4\" to indicate that four of the words on the board are related to writing."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "STRUCTURE, 3",
+   "thinking": "I need to give a clue that relates to multiple blue words without leading to the red words or the assassin. \"Building\" could work for BRIDGE, WALL, and TOWER, but TOWER is neutral. \"Danger\" could work for BASILISK and THORN, but it might be too vague. \"Structure\" could work for BRIDGE, THRONE, and PATTERN."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "WALL",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "TOWER",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "YOU, 1",
+   "thinking": "..."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MIRROR",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "KNOT, 3",
+   "thinking": "I need to give a clue that will help the BLUE team guess one of their remaining words: MATRIX, THORN, BASILISK, BRIDGE, SPACE, PLANET, STAR or CASCADE. I need to avoid giving clues that could lead the BLUE team to guess the assassin word RAVEN. The BLUE team has already guessed PATTERN, THRONE, WALL. The RED team has guessed MACHINE, CIPHER, BOOK, MIRROR and FORFEITED."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "FOX",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "TRIP, 2",
+   "thinking": "I need to give a clue that relates to at least two of my team's words without relating to any of the blue team's words or the assassin. My team's words are JOURNEY, NETWORK, GATEWAY, FOX, THREAD, PAGE, CIPHER, and MIRROR. The word \"JOURNEY\" and \"GATEWAY\" could both be related to \"TRIP\", and this clue does not seem to have any relation to any of the blue team's words or the assassin."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "JOURNEY",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "CROSS, 2",
+   "thinking": "I need to give a clue that relates to three of my remaining words: BRIDGE, BASILISK, and SPACE. I should avoid words that are RED or the ASSASSIN. The word \"bridge\" can relate to \"connect\" or \"cross\", \"basilisk\" can relate to \"mythical\" or \"dangerous\", and \"space\" can relate to \"vast\" or \"outer\". Given these options, \"cross\" seems like the best fit as it clearly relates to \"bridge\" and could potentially relate to \"basilisk\" in a mythical context."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "SURFACES, 2",
+   "thinking": "...\nYou have 2 cards remaining: NETWORK and GATEWAY.\n\nThe BLUE team has 5 cards remaining: MATRIX, THORN, BASILISK, BRIDGE, SPACE, STAR, CASCADE.\n\nSince the blue team has a large number of cards remaining, try to give an obscure clue that the blue team will most likely not guess.\n\nA clue of \"SURFACES, 2\" may avoid the blue team guessing your cards. This clue is meant to hint to GATEWAY (as in to enter or exit) and NETWORK (as in computer network) but it's vague enough to not be easy to guess."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "NETWORK",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PASS, 3",
+   "thinking": "I need to provide a clue that points to BASILISK, BRIDGE, and SPACE. These words are connected by the idea of crossing or going over. The word \"CROSS\" almost worked but didn't lead to a guess, so I'll try a similar approach with \"PASS\" to hint at crossing or going over."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "WEAVE",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "NET, 2",
+   "thinking": "I need to be strategic. I have one word left to guess. I need to avoid the assassin (RAVEN) and the blue words. I should try to give a clue that relates to as many of my remaining words as possible without relating to any blue words or the assassin."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "CONSTRUCT, 3",
+   "thinking": "I need to give a clue that helps the BLUE team guess their remaining words: MATRIX, THORN, BASILISK, BRIDGE, and SPACE. I need to avoid the ASSASSIN (RAVEN) and RED words. The clue should be broad enough to cover multiple words but specific enough to avoid the RED words and ASSASSIN."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "PASS, 1",
+   "thinking": "I need to give a clue that will help the RED team guess the remaining word: GATEWAY. I should avoid any words that are BLUE or the ASSASSIN."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PUZZLE, 3",
+   "thinking": "I need to provide a clue that points to the remaining blue words: MATRIX, THORN, BASILISK, BRIDGE, SPACE, PATTERN, BOOK. I must avoid the assassin word RAVEN and the red words JOURNEY, NETWORK, GATEWAY, FOX, THREAD, PAGE, CIPHER, MIRROR. I should also avoid neutral words as much as possible."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "CASCADE",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "GATE, 1",
+   "thinking": "There is only one word left to guess for the red team.\nThe blue team has five remaining words: \"THORN\", \"BASILISK\", \"BRIDGE\", \"PATTERN\", \"BOOK\"\nThe neutral words are: \"TOWER\", \"WIRE\", \"WEAVE\", \"MACHINE\", \"PLANET\", \"STAR\", \"CASCADE\"\nThe red words are: \"NETWORK\", \"GATEWAY\", \"FOX\", \"THREAD\", \"CIPHER\", \"MIRROR\"\nThe word \"RAVEN\" is the assassin.\nI need to give a clue that will help my team guess \"GATEWAY\"."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "BUILD, 3",
+   "thinking": "I need to avoid the words marked as RED or ASSASSIN. I have five words left to guess: MATRIX, THORN, BASILISK, BRIDGE, SPACE, and BOOK (which was already guessed). I need to give a clue that relates to at least one of these words without leading to the ASSASSIN or RED words."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "GATE, 1",
+   "thinking": "I need to give a clue that will help my team guess the remaining red word without guessing the assassin or a blue word. The red words are JOURNEY, NETWORK, GATEWAY, FOX, THREAD, PAGE, CIPHER, MIRROR. The blue words are MATRIX, THORN, BASILISK, BRIDGE, WALL, SPACE, THRONE, PATTERN, BOOK. The assassin word is RAVEN.\nThe word GATEWAY seems like a good option because it is the only remaining red word that directly relates to gates."
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "NATURE, 2",
+   "thinking": "I need to give a clue that relates to at least one of my team's remaining words: MATRIX, THORN, BASILISK, BRIDGE, SPACE, PATTERN, BOOK, and try to avoid the assassin word RAVEN and the other team's words.\n\nThe words MATRIX, THORN, BASILISK, BRIDGE, SPACE, PATTERN, and BOOK do not have an immediately obvious single-word clue that connects them all. However, I can use a clue that relates to at least one of these words and hope my team can make the connection."
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "RAVEN",
+   "thinking": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "PATTERN": "BLUE",
+   "THREAD": "RED",
+   "MACHINE": "NEUTRAL",
+   "THRONE": "BLUE",
+   "PAGE": "RED",
+   "CIPHER": "RED",
+   "BOOK": "BLUE",
+   "WALL": "BLUE",
+   "TOWER": "NEUTRAL",
+   "MIRROR": "RED",
+   "FOX": "RED",
+   "JOURNEY": "RED",
+   "NETWORK": "RED",
+   "WEAVE": "NEUTRAL",
+   "CASCADE": "NEUTRAL",
+   "RAVEN": "ASSASSIN"
+  }
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {
+  "18": {
+   "clue": "YOU",
+   "count": 1,
+   "team": "RED",
+   "targets": null,
+   "guesses": [
+    "MIRROR"
+   ],
+   "board_ranking": [
+    {
+     "word": "STAR",
+     "similarity": 0.35540928050662485,
+     "rank": 1,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "SPACE",
+     "similarity": 0.34658764906089806,
+     "rank": 2,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "FOX",
+     "similarity": 0.34336777027399096,
+     "rank": 3,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "THRONE",
+     "similarity": 0.31155726163742603,
+     "rank": 4,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MATRIX",
+     "similarity": 0.3005421472871597,
+     "rank": 5,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WALL",
+     "similarity": 0.299688879453021,
+     "rank": 6,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "JOURNEY",
+     "similarity": 0.2956241175252574,
+     "rank": 7,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PLANET",
+     "similarity": 0.295214268869731,
+     "rank": 8,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MACHINE",
+     "similarity": 0.2941947342947654,
+     "rank": 9,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "RAVEN",
+     "similarity": 0.2919545440321194,
+     "rank": 10,
+     "card_type": "ASSASSIN",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BRIDGE",
+     "similarity": 0.28494917336398634,
+     "rank": 11,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "PAGE",
+     "similarity": 0.2806493691779435,
+     "rank": 12,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "THREAD",
+     "similarity": 0.27272913761348433,
+     "rank": 13,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "TOWER",
+     "similarity": 0.26644512454845104,
+     "rank": 14,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "THORN",
+     "similarity": 0.26336925034432057,
+     "rank": 15,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "GATEWAY",
+     "similarity": 0.26031964710395056,
+     "rank": 16,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BOOK",
+     "similarity": 0.2574523891946628,
+     "rank": 17,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "MIRROR",
+     "similarity": 0.2567332574727602,
+     "rank": 18,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": true
+    },
+    {
+     "word": "PATTERN",
+     "similarity": 0.2536056692144712,
+     "rank": 19,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WEAVE",
+     "similarity": 0.24277684375084052,
+     "rank": 20,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CASCADE",
+     "similarity": 0.24000142881775738,
+     "rank": 21,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "CIPHER",
+     "similarity": 0.23713604501718627,
+     "rank": 22,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "WIRE",
+     "similarity": 0.23370945648408667,
+     "rank": 23,
+     "card_type": "NEUTRAL",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "NETWORK",
+     "similarity": 0.21048902034907757,
+     "rank": 24,
+     "card_type": "RED",
+     "is_target": false,
+     "was_guessed": false
+    },
+    {
+     "word": "BASILISK",
+     "similarity": 0.1968627704643169,
+     "rank": 25,
+     "card_type": "BLUE",
+     "is_target": false,
+     "was_guessed": false
+    }
+   ],
+   "target_avg_similarity": null,
+   "target_avg_rank": null,
+   "assassin_similarity": 0.2919545440321194,
+   "assassin_rank": 10,
+   "safety_gap": null,
+   "tightness": null,
+   "embedding_model": "openai/text-embedding-3-small"
+  }
+ }
+}
