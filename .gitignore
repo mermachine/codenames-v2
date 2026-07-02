@@ -30,3 +30,5 @@ dist/
 # AI
 CLAUDE.md
 .claude
+# Live game logs
+live_*.txt
