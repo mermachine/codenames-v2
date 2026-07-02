@@ -5,8 +5,8 @@ Four LLM agents (two teams of spymaster + guesser) play the classic Codenames bo
 **Highlights:**
 - Pure AI gameplay — no human players required
 - Multi-provider LLM support (Claude, GPT, OpenRouter models)
-- Self-aware mirror matches (Claude vs itself, existential dread included)
-- Anti-gaming stalemate detection (the Haiku Incident taught us well)
+- Self-aware mirror matches 
+- Anti-gaming stalemate detection 
 - Full game archiving with transcripts and thinking logs
 - Live web viewer with real-time WebSocket updates
 
