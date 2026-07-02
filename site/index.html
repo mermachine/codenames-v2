@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codenames: AI vs AI — Replay Archive</title>
+<meta name="description" content="Watch archived AI-vs-AI Codenames matches turn by turn: clues, guesses, spymaster thinking, and embedding-analysis overlays.">
+<meta property="og:title" content="Codenames: AI vs AI — Replay Archive">
+<meta property="og:description" content="Four LLM agents per match. Step through every clue and guess, read the spymaster's thinking, and see where embedding similarity disagrees with what the guesser actually did.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='1' width='6' height='6' rx='1' fill='%23e66767'/><rect x='9' y='1' width='6' height='6' rx='1' fill='%233987e5'/><rect x='1' y='9' width='6' height='6' rx='1' fill='%23c98500'/><rect x='9' y='9' width='6' height='6' rx='1' fill='%23555'/></svg>">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="#/">
+    <span class="logo-swatch"><i class="sw sw-red"></i><i class="sw sw-blue"></i><i class="sw sw-neutral"></i><i class="sw sw-dark"></i></span>
+    Codenames: AI&nbsp;vs&nbsp;AI
+  </a>
+  <nav class="site-nav">
+    <a href="https://github.com/mermachine/codenames-v2">source</a>
+  </nav>
+</header>
+
+<main id="app" aria-live="polite">
+  <p class="loading-note">Loading archive…</p>
+</main>
+
+<footer class="site-footer">
+  <p>Static replays exported from the game archive — no keys, no backend.
+     Four LLM agents per match: two spymasters, two guessers.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
