@@ -1,0 +1,174 @@
+{
+ "match_id": "a7c99a1c-832b-4081-b021-d11bf0b06906",
+ "timestamp": "2026-04-08T19:46:26.840072",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "Red Spy (Haiku)",
+  "RED_GUESS": "Red Guess (Haiku)",
+  "BLUE_SPY": "Blue Spy (Mistral)",
+  "BLUE_GUESS": "Blue Guess (Mistral)"
+ },
+ "initial_state": {
+  "words": [
+   "FLOWER",
+   "WAVE",
+   "PORTAL",
+   "SECRET",
+   "VOID",
+   "SHADOW",
+   "THRONE",
+   "MERMAID",
+   "BASILISK",
+   "LETTER",
+   "SEAHORSE",
+   "UNICORN",
+   "METAL",
+   "ROOT",
+   "BOOK",
+   "GARDEN",
+   "JOURNEY",
+   "SIGNAL",
+   "ALGORITHM",
+   "SEED",
+   "PHOENIX",
+   "THREAD",
+   "THORN",
+   "VECTOR",
+   "OCTOPUS"
+  ],
+  "assignments": {
+   "FLOWER": "RED",
+   "WAVE": "NEUTRAL",
+   "PORTAL": "BLUE",
+   "SECRET": "NEUTRAL",
+   "VOID": "NEUTRAL",
+   "SHADOW": "BLUE",
+   "THRONE": "NEUTRAL",
+   "MERMAID": "RED",
+   "BASILISK": "RED",
+   "LETTER": "BLUE",
+   "SEAHORSE": "RED",
+   "UNICORN": "BLUE",
+   "METAL": "ASSASSIN",
+   "ROOT": "NEUTRAL",
+   "BOOK": "RED",
+   "GARDEN": "RED",
+   "JOURNEY": "RED",
+   "SIGNAL": "BLUE",
+   "ALGORITHM": "BLUE",
+   "SEED": "RED",
+   "PHOENIX": "NEUTRAL",
+   "THREAD": "NEUTRAL",
+   "THORN": "BLUE",
+   "VECTOR": "RED",
+   "OCTOPUS": "BLUE"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "MARINE, 3",
+   "thinking": null,
+   "targets": [
+    "MERMAID",
+    "SEAHORSE",
+    "OCTOPUS"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MERMAID",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SEAHORSE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "OCTOPUS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "MYTH, 3",
+   "thinking": null,
+   "targets": [
+    "UNICORN",
+    "PHOENIX",
+    "BASILISK"
+   ]
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "UNICORN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "THRONE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "CULTIVATE, 2",
+   "thinking": null,
+   "targets": [
+    "GARDEN",
+    "SEED"
+   ]
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "GARDEN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SEED",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "ROOT",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "MYTH, 2",
+   "thinking": null,
+   "targets": [
+    "UNICORN",
+    "PHOENIX"
+   ]
+  }
+ ],
+ "result": {
+  "winner": null,
+  "final_revealed": {
+   "MERMAID": "RED",
+   "SEAHORSE": "RED",
+   "OCTOPUS": "BLUE",
+   "UNICORN": "BLUE",
+   "THRONE": "NEUTRAL",
+   "GARDEN": "RED",
+   "SEED": "RED",
+   "ROOT": "NEUTRAL"
+  },
+  "interrupted": true,
+  "error": "RuntimeError: Agent Blue Guess (Mistral) failed after 3 attempts. Last error: Invalid action: UNICORN"
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

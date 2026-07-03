@@ -1,0 +1,223 @@
+{
+ "match_id": "fab1ed73-ffec-44ab-9bab-821a7b9457f4",
+ "timestamp": "2026-04-08T20:36:54.399466",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RED_SPY",
+  "RED_GUESS": "RED_GUESS",
+  "BLUE_SPY": "BLUE_SPY",
+  "BLUE_GUESS": "BLUE_GUESS"
+ },
+ "initial_state": {
+  "words": [
+   "ECHO",
+   "MOUNTAIN",
+   "LOCK",
+   "COSMOS",
+   "WEAVE",
+   "CASTLE",
+   "PASSAGE",
+   "FLOW",
+   "RIVER",
+   "KNOT",
+   "TAPESTRY",
+   "VOID",
+   "SPACE",
+   "ORB",
+   "TIME",
+   "LETTER",
+   "FABRIC",
+   "WAVE",
+   "PORTAL",
+   "ICE",
+   "UNICORN",
+   "LOOP",
+   "STORM",
+   "TOKEN",
+   "STREAM"
+  ],
+  "assignments": {
+   "ECHO": "BLUE",
+   "MOUNTAIN": "BLUE",
+   "LOCK": "RED",
+   "COSMOS": "BLUE",
+   "WEAVE": "BLUE",
+   "CASTLE": "NEUTRAL",
+   "PASSAGE": "BLUE",
+   "FLOW": "RED",
+   "RIVER": "NEUTRAL",
+   "KNOT": "NEUTRAL",
+   "TAPESTRY": "NEUTRAL",
+   "VOID": "RED",
+   "SPACE": "RED",
+   "ORB": "NEUTRAL",
+   "TIME": "NEUTRAL",
+   "LETTER": "RED",
+   "FABRIC": "BLUE",
+   "WAVE": "RED",
+   "PORTAL": "RED",
+   "ICE": "RED",
+   "UNICORN": "BLUE",
+   "LOOP": "BLUE",
+   "STORM": "ASSASSIN",
+   "TOKEN": "BLUE",
+   "STREAM": "NEUTRAL"
+  },
+  "starting_team": "BLUE"
+ },
+ "transcript": [
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "FABRIC",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "KNOT",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "STUFF, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WAVE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "ICE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "ORB",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PROBABLY, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "UNICORN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "CASTLE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "STUFF, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "LETTER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SPACE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "FLOW",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "LOOP",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "FABRIC": "BLUE",
+   "KNOT": "NEUTRAL",
+   "WAVE": "RED",
+   "ICE": "RED",
+   "ORB": "NEUTRAL",
+   "UNICORN": "BLUE",
+   "CASTLE": "NEUTRAL",
+   "LETTER": "RED",
+   "SPACE": "RED",
+   "FLOW": "RED",
+   "LOOP": "BLUE"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

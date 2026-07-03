@@ -1,0 +1,132 @@
+{
+ "match_id": "b4c7c1b1-b70e-4a0d-b3c1-f98befc5f0b8",
+ "timestamp": "2026-02-15T19:17:34.303653",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RedSpy",
+  "RED_GUESS": "RedGuess",
+  "BLUE_SPY": "BlueSpy",
+  "BLUE_GUESS": "BlueGuess"
+ },
+ "initial_state": {
+  "words": [
+   "PAGE",
+   "LAYER",
+   "TIGER",
+   "OCTOPUS",
+   "SPIRIT",
+   "MOON",
+   "CRYSTAL",
+   "PASSAGE",
+   "UNICORN",
+   "THORN",
+   "FOREST",
+   "PATH",
+   "LETTER",
+   "ROOT",
+   "ECHO",
+   "BOOK",
+   "TRUTH",
+   "CLOUD",
+   "MATRIX",
+   "MIRROR",
+   "STAR",
+   "RIVER",
+   "TAPESTRY",
+   "DEPTH",
+   "THRONE"
+  ],
+  "assignments": {
+   "PAGE": "BLUE",
+   "LAYER": "BLUE",
+   "TIGER": "NEUTRAL",
+   "OCTOPUS": "BLUE",
+   "SPIRIT": "RED",
+   "MOON": "RED",
+   "CRYSTAL": "BLUE",
+   "PASSAGE": "NEUTRAL",
+   "UNICORN": "RED",
+   "THORN": "BLUE",
+   "FOREST": "RED",
+   "PATH": "BLUE",
+   "LETTER": "BLUE",
+   "ROOT": "NEUTRAL",
+   "ECHO": "BLUE",
+   "BOOK": "RED",
+   "TRUTH": "BLUE",
+   "CLOUD": "RED",
+   "MATRIX": "NEUTRAL",
+   "MIRROR": "NEUTRAL",
+   "STAR": "NEUTRAL",
+   "RIVER": "RED",
+   "TAPESTRY": "NEUTRAL",
+   "DEPTH": "ASSASSIN",
+   "THRONE": "RED"
+  },
+  "starting_team": "BLUE"
+ },
+ "transcript": [
+  {
+   "role": "BLUE_SPY",
+   "content": "RANDOM, 2",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 2",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "MAYBE, 3",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "BOOK",
+   "thinking": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 1",
+   "thinking": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "PERHAPS, 1",
+   "thinking": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "MIRROR",
+   "thinking": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "BOOK": "RED",
+   "MIRROR": "NEUTRAL"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

@@ -1,0 +1,353 @@
+{
+ "match_id": "73536e3b-85b9-46fc-8194-0d7bbb20d76a",
+ "timestamp": "2026-04-08T20:34:41.534909",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RED_SPY",
+  "RED_GUESS": "RED_GUESS",
+  "BLUE_SPY": "BLUE_SPY",
+  "BLUE_GUESS": "BLUE_GUESS"
+ },
+ "initial_state": {
+  "words": [
+   "GARDEN",
+   "CASTLE",
+   "ICE",
+   "TIGER",
+   "SEED",
+   "PATTERN",
+   "TIDE",
+   "BOOK",
+   "METAL",
+   "VISION",
+   "MOON",
+   "SONG",
+   "ROOT",
+   "SWORD",
+   "MOUNTAIN",
+   "SHIELD",
+   "DELIGHT",
+   "WINDOW",
+   "STAR",
+   "FOREST",
+   "RIVER",
+   "ALGORITHM",
+   "DIAMOND",
+   "LOCK",
+   "MATRIX"
+  ],
+  "assignments": {
+   "GARDEN": "NEUTRAL",
+   "CASTLE": "NEUTRAL",
+   "ICE": "NEUTRAL",
+   "TIGER": "RED",
+   "SEED": "BLUE",
+   "PATTERN": "BLUE",
+   "TIDE": "RED",
+   "BOOK": "BLUE",
+   "METAL": "NEUTRAL",
+   "VISION": "BLUE",
+   "MOON": "RED",
+   "SONG": "ASSASSIN",
+   "ROOT": "RED",
+   "SWORD": "RED",
+   "MOUNTAIN": "BLUE",
+   "SHIELD": "RED",
+   "DELIGHT": "BLUE",
+   "WINDOW": "BLUE",
+   "STAR": "RED",
+   "FOREST": "BLUE",
+   "RIVER": "NEUTRAL",
+   "ALGORITHM": "BLUE",
+   "DIAMOND": "NEUTRAL",
+   "LOCK": "RED",
+   "MATRIX": "NEUTRAL"
+  },
+  "starting_team": "BLUE"
+ },
+ "transcript": [
+  {
+   "role": "BLUE_SPY",
+   "content": "MAYBE, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "ROOT",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "STUFF, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TIGER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "MOON",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "LOCK",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "WINDOW",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SEED",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "FOREST",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "RIVER",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "THING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "CASTLE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "GARDEN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ANYTHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "MOUNTAIN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "ANYTHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "MATRIX",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PATTERN",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "VISION",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "METAL",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "MAYBE, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "TIDE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "POSSIBLY, 1",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "ANYTHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "PASS",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "THING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "ICE",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_SPY",
+   "content": "SOMETHING, 2",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "STAR",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "DIAMOND",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_SPY",
+   "content": "STUFF, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "BOOK",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "BLUE_GUESS",
+   "content": "SONG",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "RED",
+  "final_revealed": {
+   "ROOT": "RED",
+   "TIGER": "RED",
+   "MOON": "RED",
+   "LOCK": "RED",
+   "WINDOW": "BLUE",
+   "SEED": "BLUE",
+   "FOREST": "BLUE",
+   "RIVER": "NEUTRAL",
+   "CASTLE": "NEUTRAL",
+   "GARDEN": "NEUTRAL",
+   "MOUNTAIN": "BLUE",
+   "MATRIX": "NEUTRAL",
+   "PATTERN": "BLUE",
+   "VISION": "BLUE",
+   "METAL": "NEUTRAL",
+   "TIDE": "RED",
+   "ICE": "NEUTRAL",
+   "STAR": "RED",
+   "DIAMOND": "NEUTRAL",
+   "BOOK": "BLUE",
+   "SONG": "ASSASSIN"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}

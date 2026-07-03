@@ -1,0 +1,93 @@
+{
+ "match_id": "ca8ca011-3ac8-4dc2-848b-d190df073f17",
+ "timestamp": "2026-04-08T20:33:48.962290",
+ "game_type": "codenames",
+ "agents": {
+  "RED_SPY": "RED_SPY",
+  "RED_GUESS": "RED_GUESS",
+  "BLUE_SPY": "BLUE_SPY",
+  "BLUE_GUESS": "BLUE_GUESS"
+ },
+ "initial_state": {
+  "words": [
+   "MIRROR",
+   "STAFF",
+   "DIVINE",
+   "FABRIC",
+   "TREE",
+   "ROOT",
+   "MOON",
+   "SPACE",
+   "SWORD",
+   "WOLF",
+   "ALGORITHM",
+   "DIAMOND",
+   "PASSAGE",
+   "TIGER",
+   "VISION",
+   "TRUTH",
+   "CLOUD",
+   "PHOENIX",
+   "WAVE",
+   "LOOP",
+   "SONNET",
+   "CURRENT",
+   "VOID",
+   "MOUNTAIN",
+   "TORMENT"
+  ],
+  "assignments": {
+   "MIRROR": "BLUE",
+   "STAFF": "NEUTRAL",
+   "DIVINE": "RED",
+   "FABRIC": "BLUE",
+   "TREE": "RED",
+   "ROOT": "NEUTRAL",
+   "MOON": "RED",
+   "SPACE": "RED",
+   "SWORD": "ASSASSIN",
+   "WOLF": "RED",
+   "ALGORITHM": "RED",
+   "DIAMOND": "NEUTRAL",
+   "PASSAGE": "BLUE",
+   "TIGER": "BLUE",
+   "VISION": "BLUE",
+   "TRUTH": "RED",
+   "CLOUD": "BLUE",
+   "PHOENIX": "NEUTRAL",
+   "WAVE": "BLUE",
+   "LOOP": "NEUTRAL",
+   "SONNET": "NEUTRAL",
+   "CURRENT": "NEUTRAL",
+   "VOID": "BLUE",
+   "MOUNTAIN": "RED",
+   "TORMENT": "RED"
+  },
+  "starting_team": "RED"
+ },
+ "transcript": [
+  {
+   "role": "RED_SPY",
+   "content": "THING, 3",
+   "thinking": null,
+   "targets": null
+  },
+  {
+   "role": "RED_GUESS",
+   "content": "SWORD",
+   "thinking": null,
+   "targets": null
+  }
+ ],
+ "result": {
+  "winner": "BLUE",
+  "final_revealed": {
+   "SWORD": "ASSASSIN"
+  },
+  "interrupted": false,
+  "error": null
+ },
+ "leaks_detected": null,
+ "interesting_moments": null,
+ "analyses": {}
+}
